@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Syne } from "next/font/google";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const syne = Syne({
@@ -10,9 +11,9 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Braxton - Personal Portfolio & Resume HTML Template",
+  title: "Personal Portfolio & Resume",
   description:
-    "Show yourself brightly with Braxton - unique and creative portfolio and resume template!",
+    "Personal portfolio, featured projects, resume, and contact showcase.",
   icons: {
     icon: [
       { url: "/img/favicon/favicon.ico", sizes: "any" },
@@ -30,8 +31,6 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('template.theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('color-scheme',t);}catch(e){}})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" className={syne.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

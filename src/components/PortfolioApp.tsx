@@ -1,15 +1,15 @@
 "use client";
 
-import { ThemeProvider } from "./ThemeProvider";
-import { Loader } from "./Loader";
-import { Header } from "./Header";
-import { SvgBackground } from "./SvgBackground";
-import { AvatarSidebar } from "./AvatarSidebar";
-import { IntroSection } from "./IntroSection";
-import { PortfolioSection } from "./PortfolioSection";
-import { AboutSection } from "./AboutSection";
-import { ResumeSection } from "./ResumeSection";
-import { ContactSection } from "./ContactSection";
+import { ThemeProvider } from "./providers/ThemeProvider";
+import { Loader } from "./layout/Loader";
+import { Header } from "./layout/Header";
+import { SvgBackground } from "./layout/SvgBackground";
+import { AvatarSidebar } from "./layout/AvatarSidebar";
+import { IntroSection } from "./sections/IntroSection";
+import { PortfolioSection } from "./sections/PortfolioSection";
+import { AboutSection } from "./sections/AboutSection";
+import { ResumeSection } from "./sections/ResumeSection";
+import { ContactSection } from "./sections/ContactSection";
 
 export function PortfolioApp() {
   return (

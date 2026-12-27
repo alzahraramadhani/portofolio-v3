@@ -1,11 +1,11 @@
 {
-  "name": "CV/Resume Starter Template",
-  "short_name": "CV/Resume",
+  "name": "Personal Portfolio & Resume",
+  "short_name": "Portfolio",
   "icons": [
-    { "src": "/img/favicon/android-icon-192.png", "type": "image/png", "sizes": "192x192" },
-    { "src": "/img/favicon/android-icon-512.png", "type": "image/png", "sizes": "512x512" }
+    { "src": "/img/favicon/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/img/favicon/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
   ],
-  "theme_color": "#efefef",
-  "background_color": "#efefef",
+  "theme_color": "#111111",
+  "background_color": "#111111",
   "display": "standalone"
 }
