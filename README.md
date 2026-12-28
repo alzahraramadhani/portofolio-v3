@@ -7,7 +7,7 @@ A modern, modular personal portfolio and resume website built with Next.js App R
 - **Framework:** Next.js 16 (App Router)
 - **UI Library:** React 19
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS v4 + custom design tokens & CSS layers
+- **Styling:** Tailwind CSS v4 (design tokens in `src/app/globals.css` + utility classes)
 - **Animation:** Framer Motion
 - **Icons:** Phosphor Icons (`@phosphor-icons/react`)
 - **Typography:** Google Font — `Syne` (`next/font/google`)
@@ -27,7 +27,7 @@ A modern, modular personal portfolio and resume website built with Next.js App R
 ```text
 ├── src/
 │   ├── app/
-│   │   ├── globals.css                # Tailwind v4 import & light/dark CSS variables
+│   │   ├── globals.css                # Tailwind v4 design tokens, theme variants, base & keyframes
 │   │   ├── layout.tsx                 # Syne font setup, metadata, viewport, theme script
 │   │   └── page.tsx                   # Entry route rendering PortfolioApp
 │   ├── components/
@@ -52,8 +52,6 @@ A modern, modular personal portfolio and resume website built with Next.js App R
 │   ├── lib/
 │   │   ├── motion.ts                  # Shared easing curves and animation variants
 │   │   └── theme.ts                   # Theme detection, persistence, and init script
-│   ├── styles/
-│   │   └── portfolio.css              # Modular layout, typography, and component styles
 │   └── types/
 │       └── portfolio.ts               # Shared TypeScript interfaces and types
 └── public/

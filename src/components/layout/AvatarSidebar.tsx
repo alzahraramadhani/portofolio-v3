@@ -14,17 +14,21 @@ export function AvatarSidebar() {
   };
 
   return (
-    <aside id="avatar" className="avatar">
-      <div className="avatar__container">
+    <aside
+      id="avatar"
+      className="3xl:left-[10rem] relative z-[9] mx-auto h-auto w-[calc(100%-3rem)] origin-top-left pt-[1.5rem] pb-[6rem] md:w-[calc(100%-12rem)] md:pt-[3rem] md:pb-[7.5rem] lg:fixed lg:top-[3rem] lg:left-[3rem] lg:m-0 lg:h-[calc(100%-6rem)] lg:w-[300px] lg:p-0 xl:left-[6rem] 2xl:top-[5rem] 2xl:left-[8rem] 2xl:h-[calc(100%-10rem)] 2xl:w-[400px]"
+    >
+      <div className="rounded-pf-xl border-stroke-elements bg-base-tint relative flex h-full w-full flex-col border p-[3rem] lg:justify-between 2xl:p-[5rem]">
         {/* Image and logo */}
-        <div className="avatar__block">
-          <div className="avatar__logo">
-            <div className="logo__image">
+        <div className="relative mb-[3.6rem] md:mb-[4.4rem] lg:mb-0">
+          <div className="mb-[1rem] flex items-center 2xl:mb-[2rem]">
+            <div className="h-[60px] w-[60px] shrink-0 2xl:h-[75px] 2xl:w-[75px]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="85"
                 height="85"
                 viewBox="0 0 85 85"
+                className="h-auto w-full"
                 aria-hidden="true"
               >
                 <defs>
@@ -46,8 +50,8 @@ export function AvatarSidebar() {
                 />
               </svg>
             </div>
-            <div className="logo__caption">
-              <p>
+            <div className="pl-[2rem]">
+              <p className="text-t-bright font-sans text-[2.8rem] leading-[1.06] font-bold 2xl:text-[3.6rem]">
                 {PROFILE_INFO.firstName}
                 <br />
                 {PROFILE_INFO.lastName}
@@ -55,7 +59,7 @@ export function AvatarSidebar() {
             </div>
           </div>
 
-          <div className="avatar__image">
+          <div className="rounded-pf-l mb-[0.8rem] overflow-hidden">
             <img
               src={PROFILE_INFO.avatar}
               alt={`${PROFILE_INFO.fullName} Avatar`}
@@ -64,7 +68,7 @@ export function AvatarSidebar() {
         </div>
 
         {/* Specialization */}
-        <div className="avatar__block">
+        <div className="relative mb-[3rem] md:mb-[4rem] lg:mb-0">
           <h6>
             <small className="top">Specialization:</small>
             {PROFILE_INFO.specializationLines[0]}
@@ -74,7 +78,7 @@ export function AvatarSidebar() {
         </div>
 
         {/* Location */}
-        <div className="avatar__block">
+        <div className="relative mb-[3rem] md:mb-[4rem] lg:mb-0">
           <h6>
             <small className="top">Based in:</small>
             {PROFILE_INFO.location}
@@ -82,19 +86,19 @@ export function AvatarSidebar() {
         </div>
 
         {/* Socials and CTA button */}
-        <div className="avatar__block">
-          <div className="avatar__socials">
-            <ul className="socials-square">
+        <div className="relative mb-0">
+          <div className="mb-[1rem]">
+            <ul className="m-0 flex list-none justify-between p-0">
               {SOCIAL_LINKS.map((social) => (
-                <li key={social.id} className="socials-square__item">
+                <li key={social.id}>
                   <a
-                    className="socials-square__link btn"
+                    className="group text-t-bright before:border-stroke-controls before:bg-base-tint before:ease-portfolio fine-hover:xl:hover:before:scale-[1.08] relative inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center border-0 bg-transparent p-0 no-underline outline-none select-none before:absolute before:inset-0 before:block before:rounded-[2rem] before:border before:transition-transform before:duration-300 before:will-change-transform before:content-[''] 2xl:h-[5rem] 2xl:w-[5rem] 2xl:before:rounded-[2.2rem] [&_svg]:h-[1.8rem] [&_svg]:w-[1.8rem]"
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
                   >
-                    <RollContent>
+                    <RollContent fullSize>
                       <SocialIcon id={social.id} />
                     </RollContent>
                   </a>
@@ -103,9 +107,9 @@ export function AvatarSidebar() {
             </ul>
           </div>
 
-          <div className="avatar__btnholder">
+          <div>
             <a
-              className="btn btn-default btn-fullwidth btn-hover btn-hover-accent"
+              className="group rounded-pf-m text-t-opp-bright 3xl:h-[6rem] 3xl:px-[2.4rem] 3xl:text-[2rem] 3xl:leading-[6rem] before:rounded-pf-m before:ease-portfolio fine-hover:xl:hover:before:scale-[1.03] relative inline-flex h-[5rem] w-full cursor-pointer items-center justify-center border-0 bg-transparent px-[2rem] font-sans text-[1.6rem] leading-[5rem] font-bold no-underline outline-none select-none before:absolute before:inset-0 before:block before:bg-[linear-gradient(135deg,var(--accent)_0%,var(--secondary)_100%)] before:transition-transform before:duration-300 before:will-change-transform before:content-['']"
               href="#contact"
               onClick={handleContactScroll}
             >

@@ -33,21 +33,24 @@ export function IntroSection() {
   };
 
   return (
-    <section id="home" className="main intro">
+    <section
+      id="home"
+      className="relative h-auto py-[6rem] md:py-[7.5rem] lg:h-[calc(100vh-2rem)] lg:py-0 2xl:h-[calc(100vh-8rem)]"
+    >
       {/* Headline */}
       <motion.div
         id="headline"
-        className="headline"
+        className="3xl:pr-[10rem] 3xl:pl-[5rem] relative flex flex-col items-start px-[1.5rem] md:px-[6rem] lg:absolute lg:bottom-[4rem] lg:left-0 lg:w-full lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:bottom-[2rem] 2xl:pr-[8rem] 2xl:pl-[5rem]"
         variants={HEADLINE_CONTAINER_VARIANTS}
         initial="hidden"
         animate="visible"
       >
         <motion.div variants={HEADLINE_ITEM_VARIANTS}>
-          <SectionSubtitle label="Let's meet!" className="headline__subtitle" />
+          <SectionSubtitle label="Let's meet!" variant="headline" />
         </motion.div>
 
         <motion.h1
-          className="headline__title"
+          className="3xl:max-w-[900px] lg:max-w-[560px] xl:max-w-[660px] 2xl:max-w-[760px]"
           variants={HEADLINE_ITEM_VARIANTS}
         >
           I&apos;m Alex Walker
@@ -56,11 +59,11 @@ export function IntroSection() {
         </motion.h1>
 
         <motion.div
-          className="headline__btnholder"
+          className="3xl:mt-[4.8rem] mt-[4rem] flex w-full flex-col gap-[1rem] sm:w-auto sm:flex-row md:mt-[4.6rem] 2xl:mt-[5.1rem]"
           variants={HEADLINE_ITEM_VARIANTS}
         >
           <a
-            className="btn mobile-vertical btn-default btn-hover btn-hover-accent-mobile"
+            className="group rounded-pf-m text-t-opp-bright lg:text-t-bright 3xl:h-[6rem] 3xl:px-[2.4rem] 3xl:text-[2rem] 3xl:leading-[6rem] before:rounded-pf-m before:ease-portfolio lg:before:border-stroke-controls lg:before:bg-base fine-hover:xl:hover:before:scale-[1.03] relative flex h-[5rem] w-full cursor-pointer items-center justify-center border-0 bg-transparent px-[2rem] font-sans text-[1.6rem] leading-[5rem] font-bold no-underline outline-none select-none before:absolute before:inset-0 before:block before:bg-[linear-gradient(135deg,var(--accent)_0%,var(--secondary)_100%)] before:transition-transform before:duration-300 before:will-change-transform before:content-[''] sm:inline-flex sm:w-auto lg:before:border lg:before:bg-none"
             href="#portfolio"
             onClick={handleScrollToPortfolio}
           >
@@ -68,20 +71,20 @@ export function IntroSection() {
               <span>My Works</span>
               <SquaresFour
                 weight="bold"
-                className="btn-icon"
+                className="3xl:h-[2.2rem] 3xl:w-[2.2rem] h-[1.8rem] w-[1.8rem] shrink-0"
                 aria-hidden="true"
               />
             </RollContent>
           </a>
           <a
-            className="btn mobile-vertical btn-default btn-hover btn-hover-outline-mobile"
+            className="group rounded-pf-m text-t-bright lg:[&_.roll-inner]:text-t-disabled lg:[&_.roll-inner--clone]:text-t-bright 3xl:h-[6rem] 3xl:px-[2.4rem] 3xl:text-[2rem] 3xl:leading-[6rem] before:rounded-pf-m before:border-stroke-controls before:ease-portfolio fine-hover:xl:hover:before:scale-[1.03] relative flex h-[5rem] w-full cursor-pointer items-center justify-center border-0 bg-transparent px-[2rem] font-sans text-[1.6rem] leading-[5rem] font-bold no-underline outline-none select-none before:absolute before:inset-0 before:block before:border before:bg-transparent before:transition-transform before:duration-300 before:will-change-transform before:content-[''] sm:inline-flex sm:w-auto lg:before:border-0"
             href="#0"
           >
             <RollContent>
               <span>Download CV</span>
               <DownloadSimple
                 weight="bold"
-                className="btn-icon"
+                className="3xl:h-[2.2rem] 3xl:w-[2.2rem] h-[1.8rem] w-[1.8rem] shrink-0"
                 aria-hidden="true"
               />
             </RollContent>
@@ -90,15 +93,25 @@ export function IntroSection() {
       </motion.div>
 
       {/* Rotating Scroll Button */}
-      <div className="rotating-btn" ref={rotateRef}>
+      <div
+        className="3xl:right-[10rem] relative mt-[5rem] h-auto w-full px-[1.5rem] md:mt-[6rem] md:px-[6rem] lg:absolute lg:right-[3rem] lg:bottom-[4rem] lg:mt-0 lg:w-auto lg:p-0 xl:right-[6rem] 2xl:right-[8rem] 2xl:bottom-[2rem]"
+        ref={rotateRef}
+      >
         <a
           href="#portfolio"
-          className="rotating-btn__link slide-down"
+          className="slide-down text-t-bright 3xl:h-[140px] 3xl:w-[140px] relative inline-flex h-[120px] w-[120px] items-center justify-center"
           onClick={handleScrollToPortfolio}
           aria-label="Scroll to portfolio"
         >
-          <motion.div className="rotating-btn__svg-wrap" style={{ rotate }}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <motion.div
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            style={{ rotate }}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 120 120"
+              className="3xl:h-[140px] 3xl:w-[140px] block h-[120px] w-[120px]"
+            >
               <defs>
                 <path
                   id="scrollTextPath"
@@ -107,7 +120,7 @@ export function IntroSection() {
               </defs>
               <g>
                 <use href="#scrollTextPath" fill="none" />
-                <text>
+                <text className="fill-t-bright ease-portfolio font-sans text-[1.2rem] font-bold tracking-[0.05rem] uppercase transition-all duration-300">
                   <textPath href="#scrollTextPath">
                     Scroll for More * Scroll for More *{" "}
                   </textPath>
@@ -116,7 +129,11 @@ export function IntroSection() {
             </svg>
           </motion.div>
           <span className="btn-icon-slide">
-            <ArrowDown weight="bold" aria-hidden="true" />
+            <ArrowDown
+              weight="bold"
+              className="3xl:h-[2.6rem] 3xl:w-[2.6rem] h-[2.2rem] w-[2.2rem]"
+              aria-hidden="true"
+            />
           </span>
         </a>
       </div>

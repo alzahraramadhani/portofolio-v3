@@ -87,31 +87,34 @@ export function PortfolioSection() {
   }, [isOpen, closeModal, showPrev, showNext]);
 
   return (
-    <section id="portfolio" className="inner inner-first portfolio">
+    <section
+      id="portfolio"
+      className="3xl:pt-[16rem] 3xl:pb-[2rem] py-[6rem] md:py-[7.5rem] lg:pt-[11rem] lg:pb-[4rem] 2xl:pt-[15rem] 2xl:pb-[2rem]"
+    >
       {/* Section Title */}
-      <div className="content__block section-grid-title">
+      <div className="3xl:pr-[10rem] 3xl:pl-[5rem] relative mb-[1.4rem] px-[1.5rem] md:mb-[1.9rem] md:px-[6rem] lg:px-[3rem] xl:mb-[1.6rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:mb-[0.4rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
         <AnimateInUp>
           <SectionSubtitle label="Portfolio" />
         </AnimateInUp>
         <AnimateInUp delay={0.08}>
-          <h2 className="h2__title">Check out my featured projects</h2>
+          <h2>Check out my featured projects</h2>
         </AnimateInUp>
       </div>
 
       {/* Works Gallery */}
-      <div className="content__block grid-block">
-        <div className="pf-row">
+      <div className="3xl:pr-[7.5rem] 3xl:pl-[2.5rem] relative px-0 md:px-[4.5rem] lg:px-[1.5rem] xl:pr-[4.5rem] xl:pl-[1.5rem] 2xl:pr-[5.5rem] 2xl:pl-[2.5rem]">
+        <div className="flex w-full flex-wrap">
           {PORTFOLIO_ITEMS.map((item, idx) => (
             <AnimateCard
               key={item.id}
               index={idx}
               columns={2}
               y={100}
-              className="pf-col-12 pf-col-md-6 gallery__item grid-item"
+              className="relative mt-[3rem] w-full flex-none px-[1.5rem] md:w-1/2 2xl:mt-[5rem] 2xl:px-[2.5rem]"
             >
               <button
                 type="button"
-                className="gallery__link"
+                className="group rounded-pf-xl xl:ease-portfolio fine-hover:xl:hover:scale-[1.03] relative block w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 text-left xl:transition-transform xl:duration-300"
                 onClick={() => {
                   setIsZoomed(false);
                   setActiveIndex(idx);
@@ -119,30 +122,32 @@ export function PortfolioSection() {
                 aria-label={`Open ${item.title} preview`}
               >
                 <div
-                  className="picture"
+                  className="ease-portfolio fine-hover:xl:group-hover:h-full fine-hover:xl:group-hover:w-full absolute top-1/2 left-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2 bg-cover bg-center bg-no-repeat transition-[width,height,transform,opacity] duration-300"
                   style={{ backgroundImage: `url(${item.thumb})` }}
                   aria-hidden="true"
                 />
                 <img
                   src={item.thumb}
-                  className="gallery__image"
+                  className="block aspect-square w-full opacity-0"
                   alt={item.title}
                 />
               </button>
 
-              <div className="gallery__descr">
-                <h5>{item.title}</h5>
-                <div className="card__tags flex flex-wrap">
+              <div className="pointer-events-none absolute bottom-0 left-[1.5rem] w-[calc(100%-3rem)] px-[3rem] py-[2.5rem] 2xl:left-[2.5rem] 2xl:w-[calc(100%-5rem)]">
+                <div className="flex flex-wrap">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`rounded-tag${item.opposite ? " opposite" : ""}`}
+                      className={`rounded-pf-s my-[0.5rem] mr-[1rem] inline-flex h-[3.4rem] items-center px-[1.4rem] font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums] ${
+                        item.opposite
+                          ? "bg-base-opp text-t-opp-bright"
+                          : "bg-base text-t-bright"
+                      }`}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <p className="small">{item.description}</p>
               </div>
             </AnimateCard>
           ))}
@@ -153,7 +158,7 @@ export function PortfolioSection() {
       <AnimatePresence>
         {isOpen && activeItem && activeIndex !== null && (
           <motion.div
-            className="lb-overlay"
+            className="bg-per-base-tint fixed inset-0 z-[9998] flex flex-col items-center justify-center"
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
@@ -166,15 +171,15 @@ export function PortfolioSection() {
             }}
           >
             {/* Top Bar */}
-            <div className="lb-topbar">
-              <div className="lb-counter">
+            <div className="absolute top-0 right-0 left-0 z-10 flex h-[74px] items-center justify-between p-[1.5rem]">
+              <div className="text-t-per-bright-light h-[44px] rounded-[2rem] bg-black/40 px-[1.4rem] font-sans text-[1.8rem] leading-[44px] font-normal [font-variant-numeric:lining-nums]">
                 {activeIndex + 1} / {PORTFOLIO_ITEMS.length}
               </div>
 
-              <div className="lb-controls">
+              <div className="flex items-center gap-[1rem]">
                 <button
                   type="button"
-                  className="lb-btn"
+                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={toggleFullscreen}
                   aria-label="Toggle fullscreen"
                   title="Toggle fullscreen"
@@ -187,7 +192,7 @@ export function PortfolioSection() {
                 </button>
                 <button
                   type="button"
-                  className="lb-btn"
+                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={() => setIsZoomed((z) => !z)}
                   aria-label={isZoomed ? "Zoom out" : "Zoom in"}
                   title="Zoom in/out"
@@ -200,7 +205,7 @@ export function PortfolioSection() {
                 </button>
                 <button
                   type="button"
-                  className="lb-btn lb-btn--close"
+                  className="bg-accent text-t-per-bright-dark inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={closeModal}
                   aria-label="Close preview"
                   title="Close (Esc)"
@@ -213,7 +218,7 @@ export function PortfolioSection() {
             {/* Arrows */}
             <button
               type="button"
-              className="lb-arrow lb-arrow--left"
+              className="bg-accent text-t-per-bright-dark absolute top-1/2 left-[1.5rem] z-10 inline-flex h-[44px] w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
               onClick={showPrev}
               aria-label="Previous project"
             >
@@ -221,7 +226,7 @@ export function PortfolioSection() {
             </button>
             <button
               type="button"
-              className="lb-arrow lb-arrow--right"
+              className="bg-accent text-t-per-bright-dark absolute top-1/2 right-[1.5rem] z-10 inline-flex h-[44px] w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
               onClick={showNext}
               aria-label="Next project"
             >
@@ -230,7 +235,7 @@ export function PortfolioSection() {
 
             {/* Stage */}
             <div
-              className="lb-stage"
+              className="relative flex h-full w-full items-center justify-center overflow-hidden px-[1.5rem] pt-[8rem] pb-[18rem] md:px-[7rem] md:pt-[8.5rem] md:pb-[14rem]"
               onClick={(e) => {
                 if (e.target === e.currentTarget) closeModal();
               }}
@@ -238,7 +243,9 @@ export function PortfolioSection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeItem.id}
-                  className={`lb-image-wrap${isZoomed ? " is-zoomed" : ""}`}
+                  className={`flex max-h-full max-w-full items-center justify-center ${
+                    isZoomed ? "cursor-zoom-out" : "cursor-zoom-in"
+                  }`}
                   initial={{ opacity: 0, scale: 0.94 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
@@ -248,24 +255,33 @@ export function PortfolioSection() {
                   <img
                     src={activeItem.fullImage}
                     alt={activeItem.title}
-                    className="lb-image"
+                    className={`ease-portfolio h-auto max-h-[calc(100vh-23rem)] w-auto max-w-[min(82vw,820px)] rounded-[1.6rem] object-contain transition-transform duration-[350ms] ${
+                      isZoomed ? "scale-[1.45]" : ""
+                    }`}
                   />
                 </motion.div>
               </AnimatePresence>
             </div>
 
             {/* Caption */}
-            <div className="lb-caption">
-              <div className="lb-caption__center">
-                <h5>{activeItem.title}</h5>
+            <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 flex justify-center p-[1.5rem]">
+              <div className="rounded-pf-xl pointer-events-auto w-full bg-black/55 px-[3rem] py-[2.4rem] backdrop-blur-[8px] xl:max-w-[600px]">
+                <h5 className="text-t-per-bright-light mb-[1rem] font-sans text-[2.4rem] leading-[1.2] font-bold">
+                  {activeItem.title}
+                </h5>
                 <div className="flex flex-wrap">
                   {activeItem.tags.map((tag) => (
-                    <span key={tag} className="rounded-tag">
+                    <span
+                      key={tag}
+                      className="rounded-pf-s border-per-stroke-controls text-t-per-bright-light my-[0.5rem] mr-[1rem] inline-flex h-[3.4rem] items-center border bg-transparent px-[1.4rem] font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums]"
+                    >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <p>{activeItem.description}</p>
+                <p className="text-t-per-medium-light 3xl:text-[2rem] mt-[0.8rem] font-sans text-[1.8rem] leading-[1.4] font-normal">
+                  {activeItem.description}
+                </p>
               </div>
             </div>
           </motion.div>

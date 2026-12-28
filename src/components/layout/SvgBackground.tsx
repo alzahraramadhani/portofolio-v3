@@ -9,13 +9,21 @@ export function SvgBackground() {
   const bottomY = useTransform(scrollYProgress, [0, 1], [0, 1200]);
 
   return (
-    <div id="svgBackground" className="svg-background" aria-hidden="true">
-      <motion.div className="background__svg01" style={{ y: topY }}>
+    <div
+      id="svgBackground"
+      className="pointer-events-none absolute top-0 left-0 z-0 h-full w-full overflow-hidden"
+      aria-hidden="true"
+    >
+      <motion.div
+        className="3xl:-top-[45vh] 3xl:-right-[5vw] 3xl:h-[880px] 3xl:w-[880px] absolute -top-[15vh] -right-[30vw] h-[320px] w-[320px] md:-top-[15vh] md:-right-[10vw] md:h-[465px] md:w-[465px] lg:-top-[17vh] lg:-right-[8vw] xl:-top-[25vh] xl:-right-[6vw] xl:h-[580px] xl:w-[580px] 2xl:-top-[25vh] 2xl:-right-[8vw] 2xl:h-[680px] 2xl:w-[680px]"
+        style={{ y: topY }}
+      >
         <motion.svg
           xmlns="http://www.w3.org/2000/svg"
           width="1000"
           height="1000"
           viewBox="0 0 1000 1000"
+          className="h-full w-full"
           initial={{ opacity: 0, x: 50, y: -50 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.8, delay: 0.65, ease: PORTFOLIO_EASE }}
@@ -39,12 +47,16 @@ export function SvgBackground() {
         </motion.svg>
       </motion.div>
 
-      <motion.div className="background__svg02" style={{ y: bottomY }}>
+      <motion.div
+        className="absolute top-[60vh] -left-[40vw] h-[320px] w-[320px] md:top-[70vh] md:-left-[20vw] lg:top-[70vh] lg:-left-[8vw] 2xl:top-[60vh] 2xl:-left-[8vw] 2xl:h-[425px] 2xl:w-[425px]"
+        style={{ y: bottomY }}
+      >
         <motion.svg
           xmlns="http://www.w3.org/2000/svg"
           width="429.6"
           height="429.6"
           viewBox="0 0 429.6 429.6"
+          className="h-full w-full"
           initial={{ opacity: 0, x: -50, y: 50 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.8, delay: 0.75, ease: PORTFOLIO_EASE }}

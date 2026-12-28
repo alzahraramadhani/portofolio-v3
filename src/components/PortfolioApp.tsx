@@ -18,8 +18,11 @@ export function PortfolioApp() {
       <Header />
       <SvgBackground />
       <AvatarSidebar />
-      <main id="content" className="content">
-        <div className="content__wrapper">
+      <main
+        id="content"
+        className="3xl:pl-[500px] relative z-[1] h-auto w-full min-w-[360px] lg:pl-[330px] xl:pl-[360px] 2xl:pl-[480px]"
+      >
+        <div className="relative">
           <IntroSection />
           <PortfolioSection />
           <AboutSection />
