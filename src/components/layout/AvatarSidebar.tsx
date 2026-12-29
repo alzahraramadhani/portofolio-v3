@@ -16,13 +16,13 @@ export function AvatarSidebar() {
   return (
     <aside
       id="avatar"
-      className="3xl:left-[10rem] relative z-[9] mx-auto h-auto w-[calc(100%-3rem)] origin-top-left pt-[1.5rem] pb-[6rem] md:w-[calc(100%-12rem)] md:pt-[3rem] md:pb-[7.5rem] lg:fixed lg:top-[3rem] lg:left-[3rem] lg:m-0 lg:h-[calc(100%-6rem)] lg:w-[300px] lg:p-0 xl:left-[6rem] 2xl:top-[5rem] 2xl:left-[8rem] 2xl:h-[calc(100%-10rem)] 2xl:w-[400px]"
+      className="avatar-aside 3xl:left-[10rem] relative z-[9] mx-auto h-auto w-[calc(100%-3rem)] origin-top-left pt-[1.5rem] pb-[6rem] md:w-[calc(100%-12rem)] md:pt-[3rem] md:pb-[7.5rem] lg:fixed lg:top-[3rem] lg:left-[3rem] lg:m-0 lg:h-[calc(100%-6rem)] lg:w-[30rem] lg:p-0 xl:left-[6rem] 2xl:top-[5rem] 2xl:left-[8rem] 2xl:h-[calc(100%-10rem)] 2xl:w-[40rem]"
     >
-      <div className="rounded-pf-xl border-stroke-elements bg-base-tint relative flex h-full w-full flex-col border p-[3rem] lg:justify-between 2xl:p-[5rem]">
+      <div className="avatar-card rounded-pf-xl border-stroke-elements bg-base-tint relative flex h-full w-full flex-col border p-[3rem] lg:justify-between 2xl:p-[5rem]">
         {/* Image and logo */}
         <div className="relative mb-[3.6rem] md:mb-[4.4rem] lg:mb-0">
-          <div className="mb-[1rem] flex items-center 2xl:mb-[2rem]">
-            <div className="h-[60px] w-[60px] shrink-0 2xl:h-[75px] 2xl:w-[75px]">
+          <div className="avatar-header mb-[1rem] flex items-center 2xl:mb-[2rem]">
+            <div className="h-[6rem] w-[6rem] shrink-0 2xl:h-[7.5rem] 2xl:w-[7.5rem]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="85"
@@ -59,10 +59,11 @@ export function AvatarSidebar() {
             </div>
           </div>
 
-          <div className="rounded-pf-l mb-[0.8rem] overflow-hidden">
+          <div className="avatar-photo rounded-pf-l mb-[0.8rem] aspect-square w-full overflow-hidden">
             <img
               src={PROFILE_INFO.avatar}
               alt={`${PROFILE_INFO.fullName} Avatar`}
+              className="h-full w-full object-cover object-[center_20%]"
             />
           </div>
         </div>

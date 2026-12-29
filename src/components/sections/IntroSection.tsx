@@ -50,7 +50,7 @@ export function IntroSection() {
         </motion.div>
 
         <motion.h1
-          className="3xl:max-w-[900px] lg:max-w-[560px] xl:max-w-[660px] 2xl:max-w-[760px]"
+          className="3xl:max-w-[90rem] lg:max-w-[56rem] xl:max-w-[66rem] 2xl:max-w-[76rem]"
           variants={HEADLINE_ITEM_VARIANTS}
         >
           I&apos;m Alex Walker
@@ -99,7 +99,7 @@ export function IntroSection() {
       >
         <a
           href="#portfolio"
-          className="slide-down text-t-bright 3xl:h-[140px] 3xl:w-[140px] relative inline-flex h-[120px] w-[120px] items-center justify-center"
+          className="slide-down text-t-bright 3xl:h-[14rem] 3xl:w-[14rem] relative inline-flex h-[12rem] w-[12rem] items-center justify-center"
           onClick={handleScrollToPortfolio}
           aria-label="Scroll to portfolio"
         >
@@ -110,7 +110,7 @@ export function IntroSection() {
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 120 120"
-              className="3xl:h-[140px] 3xl:w-[140px] block h-[120px] w-[120px]"
+              className="3xl:h-[14rem] 3xl:w-[14rem] block h-[12rem] w-[12rem]"
             >
               <defs>
                 <path
@@ -120,7 +120,7 @@ export function IntroSection() {
               </defs>
               <g>
                 <use href="#scrollTextPath" fill="none" />
-                <text className="fill-t-bright ease-portfolio font-sans text-[1.2rem] font-bold tracking-[0.05rem] uppercase transition-all duration-300">
+                <text className="fill-t-bright ease-portfolio font-sans text-[12px] font-bold tracking-[0.5px] uppercase transition-all duration-300">
                   <textPath href="#scrollTextPath">
                     Scroll for More * Scroll for More *{" "}
                   </textPath>

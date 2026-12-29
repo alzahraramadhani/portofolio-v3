@@ -61,7 +61,7 @@ export function ContactSection() {
         <div className="relative">
           {/* Reply Message */}
           <div
-            className={`absolute top-1/2 left-1/2 max-w-[300px] -translate-x-1/2 -translate-y-1/2 text-center transition-opacity duration-[600ms] ease-in-out ${
+            className={`absolute top-1/2 left-1/2 max-w-[30rem] -translate-x-1/2 -translate-y-1/2 text-center transition-opacity duration-[600ms] ease-in-out ${
               submitted
                 ? "pointer-events-auto opacity-100"
                 : "pointer-events-none opacity-0"

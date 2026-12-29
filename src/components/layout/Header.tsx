@@ -94,7 +94,7 @@ export function Header() {
   return (
     <header
       id="header"
-      className="3xl:h-[6rem] 3xl:w-[calc(100%-500px)] 3xl:pr-[10rem] 3xl:pl-[5rem] fixed bottom-[1.5rem] left-1/2 z-[11] flex h-[4.4rem] w-auto -translate-x-1/2 items-center justify-between rounded-[2rem] bg-black/[0.03] backdrop-blur-[10px] md:bottom-[3rem] lg:top-[3rem] lg:right-0 lg:bottom-auto lg:left-auto lg:h-[5rem] lg:w-[calc(100%-330px)] lg:translate-x-0 lg:bg-transparent lg:px-[3rem] lg:backdrop-blur-none xl:w-[calc(100%-360px)] xl:pr-[6rem] xl:pl-[3rem] 2xl:top-[5rem] 2xl:w-[calc(100%-480px)] 2xl:pr-[8rem] 2xl:pl-[5rem]"
+      className="3xl:h-[6rem] 3xl:w-[calc(100%-50rem)] 3xl:pr-[10rem] 3xl:pl-[5rem] fixed bottom-[1.5rem] left-1/2 z-[11] flex h-[4.4rem] w-auto -translate-x-1/2 items-center justify-between rounded-[2rem] bg-black/[0.03] backdrop-blur-[10px] md:bottom-[3rem] lg:top-[3rem] lg:right-0 lg:bottom-auto lg:left-auto lg:h-[5rem] lg:w-[calc(100%-33rem)] lg:translate-x-0 lg:bg-transparent lg:px-[3rem] lg:backdrop-blur-none xl:w-[calc(100%-36rem)] xl:pr-[6rem] xl:pl-[3rem] 2xl:top-[5rem] 2xl:w-[calc(100%-48rem)] 2xl:pr-[8rem] 2xl:pl-[5rem]"
     >
       <div>
         <nav id="menu" aria-label="Main navigation">

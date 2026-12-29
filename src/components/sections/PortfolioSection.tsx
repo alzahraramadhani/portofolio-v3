@@ -171,46 +171,46 @@ export function PortfolioSection() {
             }}
           >
             {/* Top Bar */}
-            <div className="absolute top-0 right-0 left-0 z-10 flex h-[74px] items-center justify-between p-[1.5rem]">
-              <div className="text-t-per-bright-light h-[44px] rounded-[2rem] bg-black/40 px-[1.4rem] font-sans text-[1.8rem] leading-[44px] font-normal [font-variant-numeric:lining-nums]">
+            <div className="absolute top-0 right-0 left-0 z-10 flex h-[7.4rem] items-center justify-between p-[1.5rem]">
+              <div className="text-t-per-bright-light h-[4.4rem] rounded-[2rem] bg-black/40 px-[1.4rem] font-sans text-[1.8rem] leading-[4.4rem] font-normal [font-variant-numeric:lining-nums]">
                 {activeIndex + 1} / {PORTFOLIO_ITEMS.length}
               </div>
 
               <div className="flex items-center gap-[1rem]">
                 <button
                   type="button"
-                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={toggleFullscreen}
                   aria-label="Toggle fullscreen"
                   title="Toggle fullscreen"
                 >
                   {isFullscreen ? (
-                    <ArrowsIn size={20} weight="bold" />
+                    <ArrowsIn className="h-[2rem] w-[2rem]" weight="bold" />
                   ) : (
-                    <ArrowsOut size={20} weight="bold" />
+                    <ArrowsOut className="h-[2rem] w-[2rem]" weight="bold" />
                   )}
                 </button>
                 <button
                   type="button"
-                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={() => setIsZoomed((z) => !z)}
                   aria-label={isZoomed ? "Zoom out" : "Zoom in"}
                   title="Zoom in/out"
                 >
                   {isZoomed ? (
-                    <MagnifyingGlassMinus size={20} weight="bold" />
+                    <MagnifyingGlassMinus className="h-[2rem] w-[2rem]" weight="bold" />
                   ) : (
-                    <MagnifyingGlassPlus size={20} weight="bold" />
+                    <MagnifyingGlassPlus className="h-[2rem] w-[2rem]" weight="bold" />
                   )}
                 </button>
                 <button
                   type="button"
-                  className="bg-accent text-t-per-bright-dark inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                  className="bg-accent text-t-per-bright-dark inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={closeModal}
                   aria-label="Close preview"
                   title="Close (Esc)"
                 >
-                  <X size={20} weight="bold" />
+                  <X className="h-[2rem] w-[2rem]" weight="bold" />
                 </button>
               </div>
             </div>
@@ -218,19 +218,19 @@ export function PortfolioSection() {
             {/* Arrows */}
             <button
               type="button"
-              className="bg-accent text-t-per-bright-dark absolute top-1/2 left-[1.5rem] z-10 inline-flex h-[44px] w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
+              className="bg-accent text-t-per-bright-dark absolute top-1/2 left-[1.5rem] z-10 inline-flex h-[4.4rem] w-[4.4rem] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
               onClick={showPrev}
               aria-label="Previous project"
             >
-              <CaretLeft size={20} weight="bold" />
+              <CaretLeft className="h-[2rem] w-[2rem]" weight="bold" />
             </button>
             <button
               type="button"
-              className="bg-accent text-t-per-bright-dark absolute top-1/2 right-[1.5rem] z-10 inline-flex h-[44px] w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
+              className="bg-accent text-t-per-bright-dark absolute top-1/2 right-[1.5rem] z-10 inline-flex h-[4.4rem] w-[4.4rem] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
               onClick={showNext}
               aria-label="Next project"
             >
-              <CaretRight size={20} weight="bold" />
+              <CaretRight className="h-[2rem] w-[2rem]" weight="bold" />
             </button>
 
             {/* Stage */}
@@ -265,7 +265,7 @@ export function PortfolioSection() {
 
             {/* Caption */}
             <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 flex justify-center p-[1.5rem]">
-              <div className="rounded-pf-xl pointer-events-auto w-full bg-black/55 px-[3rem] py-[2.4rem] backdrop-blur-[8px] xl:max-w-[600px]">
+              <div className="rounded-pf-xl pointer-events-auto w-full bg-black/55 px-[3rem] py-[2.4rem] backdrop-blur-[8px] xl:max-w-[60rem]">
                 <h5 className="text-t-per-bright-light mb-[1rem] font-sans text-[2.4rem] leading-[1.2] font-bold">
                   {activeItem.title}
                 </h5>

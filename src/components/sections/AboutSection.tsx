@@ -155,7 +155,7 @@ export function AboutSection() {
               index={idx}
               columns={2}
               y={100}
-              className="relative mt-[3rem] h-[520px] w-full flex-none overflow-hidden px-[1.5rem] md:w-1/2 2xl:mt-[5rem] 2xl:h-[620px] 2xl:px-[2.5rem]"
+              className="relative mt-[3rem] h-[52rem] w-full flex-none overflow-hidden px-[1.5rem] md:w-1/2 2xl:mt-[5rem] 2xl:h-[62rem] 2xl:px-[2.5rem]"
             >
               <div className="rounded-pf-xl border-stroke-elements bg-base flex h-full flex-col overflow-hidden border">
                 <div className="p-[3rem] 2xl:p-[5rem]">

@@ -76,7 +76,7 @@ function GradientStar() {
       width="18"
       height="18"
       viewBox="0 0 256 256"
-      className="block"
+      className="block h-[1.8rem] w-[1.8rem]"
       aria-hidden="true"
     >
       <path
@@ -170,7 +170,7 @@ export function ResumeSection() {
             >
               <div className="rounded-pf-xl border-stroke-elements bg-base relative w-full border p-[3rem] text-center">
                 <img
-                  className="3xl:h-[7rem] mx-auto h-[60px] w-auto md:h-[90px] xl:h-[6rem]"
+                  className="3xl:h-[7rem] mx-auto h-[6rem] w-auto md:h-[9rem] xl:h-[6rem]"
                   src={tool.icon}
                   alt={`${tool.name} Icon`}
                 />
@@ -229,7 +229,7 @@ export function ResumeSection() {
             >
               <div className="rounded-pf-xl border-stroke-elements bg-base border p-[3rem] 2xl:p-[5rem]">
                 <div className="flex">
-                  <div className="rounded-pf-m md:rounded-pf-l mr-[2rem] h-[60px] w-[60px] min-w-[60px] overflow-hidden md:h-[100px] md:w-[100px] md:min-w-[100px]">
+                  <div className="rounded-pf-m md:rounded-pf-l mr-[2rem] h-[6rem] w-[6rem] min-w-[6rem] overflow-hidden md:h-[10rem] md:w-[10rem] md:min-w-[10rem]">
                     <img src={current.avatar} alt={current.name} />
                   </div>
                   <div className="flex flex-col justify-center">
@@ -258,7 +258,7 @@ export function ResumeSection() {
                   </div>
                 </div>
 
-                <div className="mt-[2rem] max-w-[1050px] 2xl:mt-[3.9rem]">
+                <div className="mt-[2rem] max-w-[105rem] 2xl:mt-[3.9rem]">
                   <p>{current.quote}</p>
                 </div>
 

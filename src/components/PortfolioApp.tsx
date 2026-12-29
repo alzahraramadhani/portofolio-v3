@@ -20,7 +20,7 @@ export function PortfolioApp() {
       <AvatarSidebar />
       <main
         id="content"
-        className="3xl:pl-[500px] relative z-[1] h-auto w-full min-w-[360px] lg:pl-[330px] xl:pl-[360px] 2xl:pl-[480px]"
+        className="3xl:pl-[50rem] relative z-[1] h-auto w-full min-w-[360px] lg:pl-[33rem] xl:pl-[36rem] 2xl:pl-[48rem]"
       >
         <div className="relative">
           <IntroSection />

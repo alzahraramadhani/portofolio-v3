@@ -15,7 +15,7 @@ export function SvgBackground() {
       aria-hidden="true"
     >
       <motion.div
-        className="3xl:-top-[45vh] 3xl:-right-[5vw] 3xl:h-[880px] 3xl:w-[880px] absolute -top-[15vh] -right-[30vw] h-[320px] w-[320px] md:-top-[15vh] md:-right-[10vw] md:h-[465px] md:w-[465px] lg:-top-[17vh] lg:-right-[8vw] xl:-top-[25vh] xl:-right-[6vw] xl:h-[580px] xl:w-[580px] 2xl:-top-[25vh] 2xl:-right-[8vw] 2xl:h-[680px] 2xl:w-[680px]"
+        className="3xl:-top-[45vh] 3xl:-right-[5vw] 3xl:h-[88rem] 3xl:w-[88rem] absolute -top-[15vh] -right-[30vw] h-[32rem] w-[32rem] md:-top-[15vh] md:-right-[10vw] md:h-[46.5rem] md:w-[46.5rem] lg:-top-[17vh] lg:-right-[8vw] xl:-top-[25vh] xl:-right-[6vw] xl:h-[58rem] xl:w-[58rem] 2xl:-top-[25vh] 2xl:-right-[8vw] 2xl:h-[68rem] 2xl:w-[68rem]"
         style={{ y: topY }}
       >
         <motion.svg
@@ -48,7 +48,7 @@ export function SvgBackground() {
       </motion.div>
 
       <motion.div
-        className="absolute top-[60vh] -left-[40vw] h-[320px] w-[320px] md:top-[70vh] md:-left-[20vw] lg:top-[70vh] lg:-left-[8vw] 2xl:top-[60vh] 2xl:-left-[8vw] 2xl:h-[425px] 2xl:w-[425px]"
+        className="absolute top-[60vh] -left-[40vw] h-[32rem] w-[32rem] md:top-[70vh] md:-left-[20vw] lg:top-[70vh] lg:-left-[8vw] 2xl:top-[60vh] 2xl:-left-[8vw] 2xl:h-[42.5rem] 2xl:w-[42.5rem]"
         style={{ y: bottomY }}
       >
         <motion.svg
