@@ -50,12 +50,18 @@ export function IntroSection() {
         </motion.div>
 
         <motion.h1
-          className="3xl:max-w-[90rem] lg:max-w-[56rem] xl:max-w-[66rem] 2xl:max-w-[76rem]"
+          className="3xl:max-w-[120rem] max-w-full bg-none [-webkit-text-fill-color:initial] lg:max-w-[80rem] xl:max-w-[92rem] 2xl:max-w-[104rem]"
           variants={HEADLINE_ITEM_VARIANTS}
         >
-          I&apos;m Alex Walker
-          <br />
-          Digital designer and illustrator.
+          <span className="3xl:text-[clamp(6.8rem,4.4vw,8.4rem)] block bg-[linear-gradient(15deg,var(--t-accent)_0%,var(--t-secondary)_80%)] bg-clip-text text-[3.8rem] leading-[1.14] font-bold [-webkit-text-fill-color:transparent] md:text-[5.2rem] lg:text-[5.8rem] xl:text-[6.4rem] 2xl:text-[7.2rem]">
+            I&apos;m Al Zahra Ramadhani
+          </span>
+          <span className="3xl:text-[clamp(4.8rem,3.1vw,5.8rem)] mt-[0.8rem] block bg-[linear-gradient(15deg,var(--t-accent)_0%,var(--t-secondary)_80%)] bg-clip-text text-[2.6rem] leading-[1.22] font-bold [-webkit-text-fill-color:transparent] md:text-[3.6rem] lg:text-[4rem] xl:text-[4.4rem] 2xl:mt-[1rem] 2xl:text-[5rem]">
+            Junior Software Engineer
+          </span>
+          <span className="3xl:text-[clamp(4.8rem,3.1vw,5.8rem)] block bg-[linear-gradient(15deg,var(--t-accent)_0%,var(--t-secondary)_80%)] bg-clip-text text-[2.6rem] leading-[1.22] font-bold [-webkit-text-fill-color:transparent] md:text-[3.6rem] lg:text-[4rem] xl:text-[4.4rem] 2xl:text-[5rem]">
+            Web and Mobile Developer
+          </span>
         </motion.h1>
 
         <motion.div

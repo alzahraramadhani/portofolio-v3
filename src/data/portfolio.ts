@@ -11,13 +11,13 @@ import type {
 } from "@/types/portfolio";
 
 export const PROFILE_INFO: ProfileInfo = {
-  firstName: "Alex",
-  lastName: "Walker",
-  fullName: "Alex Walker",
-  avatar: "/img/avatars/1024x1024_a01.webp",
-  specializationLines: ["UI/UX designer", "and frontend developer"],
-  location: "Odesa, Ukraine",
-  locationHref: "https://maps.app.goo.gl/xMJXTEUeHkv6kYRQ6",
+  firstName: "Al Zahra",
+  lastName: "Ramadhani",
+  fullName: "Al Zahra Ramadhani",
+  avatar: "/img/avatars/zahra-profile.jpg",
+  specializationLines: ["Web and Mobile", "Developer"],
+  location: "Malang, Indonesia",
+  locationHref: "https://maps.google.com/?q=Malang,+Indonesia",
   phone: "+1 212-708-9400",
   phoneHref: "tel:+12127089400",
   aboutEmail: "hello@yourdomain.com",
@@ -34,11 +34,26 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: "dribbble", label: "Dribbble", href: "https://dribbble.com/" },
-  { id: "behance", label: "Behance", href: "https://www.behance.net/" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { id: "twitch", label: "Twitch", href: "https://www.twitch.tv/" },
-  { id: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/" },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/al-zahra-ramadhani/",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/jjahrav/",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: "https://www.tiktok.com/@sliceofzra",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/alzahraramadhani",
+  },
 ];
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [

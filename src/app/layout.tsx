@@ -11,9 +11,9 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Personal Portfolio & Resume",
+  title: "Al Zahra Ramadhani — Portfolio & Resume",
   description:
-    "Personal portfolio, featured projects, resume, and contact showcase.",
+    "Al Zahra Ramadhani — Junior Software Engineer, Web and Mobile Developer portfolio and resume.",
   icons: {
     icon: [
       { url: "/img/favicon/favicon.ico", sizes: "any" },

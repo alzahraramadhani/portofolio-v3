@@ -3,11 +3,10 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
-  BehanceLogo,
-  DribbbleLogo,
+  GithubLogo,
   InstagramLogo,
-  PinterestLogo,
-  TwitchLogo,
+  LinkedinLogo,
+  TiktokLogo,
 } from "@phosphor-icons/react";
 import { PORTFOLIO_EASE } from "@/lib/motion";
 import type { SocialLink } from "@/types/portfolio";
@@ -140,15 +139,13 @@ export function RollContent({
 
 export function SocialIcon({ id }: { id: SocialLink["id"] }) {
   switch (id) {
-    case "dribbble":
-      return <DribbbleLogo weight="bold" aria-hidden="true" />;
-    case "behance":
-      return <BehanceLogo weight="bold" aria-hidden="true" />;
+    case "linkedin":
+      return <LinkedinLogo weight="bold" aria-hidden="true" />;
     case "instagram":
       return <InstagramLogo weight="bold" aria-hidden="true" />;
-    case "twitch":
-      return <TwitchLogo weight="bold" aria-hidden="true" />;
-    case "pinterest":
-      return <PinterestLogo weight="bold" aria-hidden="true" />;
+    case "tiktok":
+      return <TiktokLogo weight="bold" aria-hidden="true" />;
+    case "github":
+      return <GithubLogo weight="bold" aria-hidden="true" />;
   }
 }

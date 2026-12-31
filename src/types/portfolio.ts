@@ -14,7 +14,7 @@ export interface NavItem {
 }
 
 export interface SocialLink {
-  id: "dribbble" | "behance" | "instagram" | "twitch" | "pinterest";
+  id: "linkedin" | "instagram" | "tiktok" | "github";
   label: string;
   href: string;
 }
