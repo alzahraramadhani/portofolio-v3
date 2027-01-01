@@ -5,8 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowsIn,
   ArrowsOut,
+  ArrowUpRight,
   CaretLeft,
   CaretRight,
+  GithubLogo,
   MagnifyingGlassMinus,
   MagnifyingGlassPlus,
   X,
@@ -101,56 +103,60 @@ export function PortfolioSection() {
         </AnimateInUp>
       </div>
 
-      {/* Works Gallery */}
+      {/* Featured Projects Grid */}
       <div className="3xl:pr-[7.5rem] 3xl:pl-[2.5rem] relative px-0 md:px-[4.5rem] lg:px-[1.5rem] xl:pr-[4.5rem] xl:pl-[1.5rem] 2xl:pr-[5.5rem] 2xl:pl-[2.5rem]">
-        <div className="flex w-full flex-wrap">
-          {PORTFOLIO_ITEMS.map((item, idx) => (
-            <AnimateCard
-              key={item.id}
-              index={idx}
-              columns={2}
-              y={100}
-              className="relative mt-[3rem] w-full flex-none px-[1.5rem] md:w-1/2 2xl:mt-[5rem] 2xl:px-[2.5rem]"
-            >
-              <button
-                type="button"
-                className="group rounded-pf-xl xl:ease-portfolio fine-hover:xl:hover:scale-[1.03] relative block w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 text-left xl:transition-transform xl:duration-300"
-                onClick={() => {
-                  setIsZoomed(false);
-                  setActiveIndex(idx);
-                }}
-                aria-label={`Open ${item.title} preview`}
+        <div className="flex w-full flex-wrap items-stretch">
+          {PORTFOLIO_ITEMS.map((item, idx) => {
+            const titleLines = item.titleLines ?? [item.title];
+            return (
+              <AnimateCard
+                key={item.id}
+                index={idx}
+                columns={2}
+                y={100}
+                className="relative mt-[3rem] h-[52rem] w-full flex-none overflow-hidden px-[1.5rem] md:w-1/2 2xl:mt-[5rem] 2xl:h-[62rem] 2xl:px-[2.5rem]"
               >
-                <div
-                  className="ease-portfolio fine-hover:xl:group-hover:h-full fine-hover:xl:group-hover:w-full absolute top-1/2 left-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2 bg-cover bg-center bg-no-repeat transition-[width,height,transform,opacity] duration-300"
-                  style={{ backgroundImage: `url(${item.thumb})` }}
-                  aria-hidden="true"
-                />
-                <img
-                  src={item.thumb}
-                  className="block aspect-square w-full opacity-0"
-                  alt={item.title}
-                />
-              </button>
-
-              <div className="pointer-events-none absolute bottom-0 left-[1.5rem] w-[calc(100%-3rem)] px-[3rem] py-[2.5rem] 2xl:left-[2.5rem] 2xl:w-[calc(100%-5rem)]">
-                <div className="flex flex-wrap">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`rounded-pf-s my-[0.5rem] mr-[1rem] inline-flex h-[3.4rem] items-center px-[1.4rem] font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums] ${
-                        item.opposite
-                          ? "bg-base-opp text-t-opp-bright"
-                          : "bg-base text-t-bright"
-                      }`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </AnimateCard>
-          ))}
+                <button
+                  type="button"
+                  className="group rounded-pf-xl border-stroke-elements bg-base ease-portfolio fine-hover:xl:hover:border-stroke-controls flex h-full w-full cursor-pointer flex-col overflow-hidden border p-0 text-left transition-[border-color,transform] duration-300"
+                  onClick={() => {
+                    setIsZoomed(false);
+                    setActiveIndex(idx);
+                  }}
+                  aria-label={`Open ${item.title} preview`}
+                >
+                  <div className="w-full p-[3rem] 2xl:p-[5rem]">
+                    <h4>
+                      {titleLines.map((line, i) => (
+                        <span key={line}>
+                          {line}
+                          {i < titleLines.length - 1 && <br />}
+                        </span>
+                      ))}
+                    </h4>
+                    <div className="3xl:mt-[0.9rem] mt-[0.7rem] flex flex-wrap 2xl:mt-[0.8rem]">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-pf-s border-stroke-elements text-t-medium my-[0.5rem] mr-[1rem] inline-flex h-[3.4rem] items-center border bg-transparent px-[1.4rem] font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="small mt-[2.3rem]">{item.description}</p>
+                  </div>
+                  <div className="relative flex min-h-0 w-full flex-1 overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="ease-portfolio fine-hover:xl:group-hover:scale-[1.03] h-full w-full object-cover transition-transform duration-300"
+                    />
+                  </div>
+                </button>
+              </AnimateCard>
+            );
+          })}
         </div>
       </div>
 
@@ -253,7 +259,7 @@ export function PortfolioSection() {
                   onClick={() => setIsZoomed((z) => !z)}
                 >
                   <img
-                    src={activeItem.fullImage}
+                    src={activeItem.fullImage ?? activeItem.image}
                     alt={activeItem.title}
                     className={`ease-portfolio h-auto max-h-[calc(100vh-23rem)] w-auto max-w-[min(82vw,820px)] rounded-[1.6rem] object-contain transition-transform duration-[350ms] ${
                       isZoomed ? "scale-[1.45]" : ""
@@ -282,6 +288,32 @@ export function PortfolioSection() {
                 <p className="text-t-per-medium-light 3xl:text-[2rem] mt-[0.8rem] font-sans text-[1.8rem] leading-[1.4] font-normal">
                   {activeItem.description}
                 </p>
+                {(activeItem.liveUrl || activeItem.repoUrl) && (
+                  <div className="mt-[1.6rem] flex flex-wrap gap-[1rem]">
+                    {activeItem.liveUrl && (
+                      <a
+                        href={activeItem.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-pf-s bg-accent text-t-per-bright-dark inline-flex h-[3.8rem] items-center gap-[0.6rem] px-[1.6rem] font-sans text-[1.5rem] font-bold transition-transform duration-200 hover:scale-[1.03]"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-[1.6rem] w-[1.6rem]" weight="bold" aria-hidden="true" />
+                      </a>
+                    )}
+                    {activeItem.repoUrl && (
+                      <a
+                        href={activeItem.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-pf-s border-per-stroke-controls text-t-per-bright-light inline-flex h-[3.8rem] items-center gap-[0.6rem] border bg-transparent px-[1.6rem] font-sans text-[1.5rem] font-bold transition-transform duration-200 hover:scale-[1.03]"
+                      >
+                        <GithubLogo className="h-[1.6rem] w-[1.6rem]" weight="bold" aria-hidden="true" />
+                        <span>GitHub Repo</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

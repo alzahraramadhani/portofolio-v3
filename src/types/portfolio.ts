@@ -22,11 +22,13 @@ export interface SocialLink {
 export interface PortfolioItem {
   id: string;
   title: string;
-  thumb: string;
-  fullImage: string;
+  titleLines?: string[];
+  image: string;
+  fullImage?: string;
   tags: string[];
-  opposite: boolean;
   description: string;
+  liveUrl?: string;
+  repoUrl?: string;
 }
 
 export interface AchievementItem {
@@ -34,26 +36,39 @@ export interface AchievementItem {
   label: string;
 }
 
-export interface ServiceItem {
-  titleLines: string[];
-  tags: string[];
-  description: string;
-  image: string;
+export interface TimelineImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  fit?: "cover" | "contain";
 }
 
 export interface TimelineItem {
   date: string;
   title: string;
-  sourcePrefix: string;
-  sourceName: string;
+  subtitle?: string;
+  sourcePrefix?: string;
+  sourceName?: string;
   sourceSuffix?: string;
-  sourceHref: string;
-  description: string;
+  sourceHref?: string;
+  description?: string;
+  badge?: string;
+  tags?: string[];
+  images?: TimelineImage[];
 }
+
+export type ToolCategoryId = "frontend" | "backend" | "mobile-tools";
 
 export interface ToolItem {
   name: string;
   icon: string;
+  invertOnDark?: boolean;
+}
+
+export interface ToolCategory {
+  id: ToolCategoryId;
+  title: string;
+  items: ToolItem[];
 }
 
 export interface TestimonialItem {

@@ -1,15 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CaretLeft, CaretRight } from "@phosphor-icons/react";
+import {
+  ArrowRight,
+  CaretLeft,
+  CaretRight,
+  Database,
+  MagnifyingGlassPlus,
+  Monitor,
+  Wrench,
+  X,
+} from "@phosphor-icons/react";
 import {
   EDUCATION_ITEMS,
   EXPERIENCE_ITEMS,
   TESTIMONIALS,
-  TOOLS,
+  TOOL_CATEGORIES,
 } from "@/data/portfolio";
-import type { TimelineItem } from "@/types/portfolio";
+import type {
+  TimelineImage,
+  TimelineItem,
+  ToolCategoryId,
+} from "@/types/portfolio";
 import { PORTFOLIO_EASE } from "@/lib/motion";
 import {
   AnimateCard,
@@ -17,12 +30,20 @@ import {
   SectionSubtitle,
 } from "@/components/ui/MotionPrimitives";
 
+interface TimelineLightboxState {
+  images: TimelineImage[];
+  index: number;
+  title: string;
+}
+
 function TimelineBlock({
   title,
   items,
+  onOpenImage,
 }: {
   title: string;
   items: TimelineItem[];
+  onOpenImage?: (images: TimelineImage[], index: number, title: string) => void;
 }) {
   return (
     <div className="3xl:mb-[15.6rem] 3xl:pr-[10rem] 3xl:pl-[5rem] relative mb-[11rem] px-[1.5rem] md:mb-[13rem] md:px-[6rem] lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:mb-[14.6rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
@@ -32,42 +53,164 @@ function TimelineBlock({
         </AnimateInUp>
       </div>
 
-      <div>
-        {items.map((item) => (
+      <div className="before:bg-stroke-elements relative pl-[3.6rem] before:absolute before:top-[1.1rem] before:bottom-[1.1rem] before:left-[0.8rem] before:w-[1px] before:content-[''] md:pl-[4.4rem]">
+        {items.map((item, idx) => (
           <AnimateInUp
             key={`${title}-${item.date}-${item.title}`}
-            className="border-stroke-elements 3xl:pb-[4rem] flex w-full flex-wrap border-b pt-[4.8rem] pb-[4.3rem] first-of-type:border-t md:pt-[4.4rem] md:pb-[4.3rem]"
+            className="border-stroke-elements border-b py-[3.6rem] first-of-type:pt-0 last-of-type:border-b-0 last-of-type:pb-0"
           >
-            <div className="w-full flex-none md:w-1/6">
-              <span className="text-t-medium mb-[1.8rem] block font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums] md:mt-[0.4rem] md:mb-0">
-                {item.date}
-              </span>
-            </div>
-            <div className="w-full flex-none md:w-5/12">
-              <h5 className="pr-[3rem] 2xl:pr-[5rem]">{item.title}</h5>
-              <p className="text-t-medium mt-[0.3rem] pr-[3rem] font-sans text-[1.5rem] leading-[1.4] font-normal 2xl:pr-[5rem]">
-                {item.sourcePrefix}{" "}
-                <a
-                  href={item.sourceHref}
-                  className="text-link-bold text-t-bright font-bold"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {item.sourceName}
-                </a>
-                {item.sourceSuffix ? ` ${item.sourceSuffix}` : null}
-              </p>
-            </div>
-            <div className="w-full flex-none md:w-5/12">
-              <p className="small text-t-medium mt-[2rem] md:mt-0">
-                {item.description}
-              </p>
+            <div className="relative">
+              {/* Circular timeline node aligned with the vertical rail */}
+              <span
+                className={`ring-base absolute top-[0.3rem] -left-[3.6rem] h-[1.6rem] w-[1.6rem] rounded-full ring-[0.4rem] md:-left-[4.4rem] ${
+                  idx === 0
+                    ? "bg-[linear-gradient(135deg,var(--accent)_0%,var(--secondary)_100%)] shadow-[0_0_16px_2px_var(--secondary-rgba)]"
+                    : "bg-t-muted"
+                }`}
+                aria-hidden="true"
+              />
+
+              {/* Date and optional category badge */}
+              <div className="flex flex-wrap items-center justify-between gap-[1rem]">
+                <span className="text-t-secondary font-sans text-[1.7rem] leading-none font-bold [font-variant-numeric:lining-nums] 2xl:text-[1.8rem]">
+                  {item.date}
+                </span>
+                {item.badge && (
+                  <span className="rounded-pf-s border-stroke-elements bg-base-tint text-t-medium inline-flex items-center border px-[1.5rem] py-[0.65rem] font-sans text-[1.4rem] leading-none font-bold 2xl:text-[1.5rem]">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+
+              {/* Title and subtitle / organization */}
+              <h5 className="3xl:text-[3rem] mt-[1.2rem] text-[2.4rem] md:text-[2.6rem] 2xl:text-[2.8rem]">
+                {item.title}
+              </h5>
+              {item.subtitle ? (
+                <p className="text-t-medium mt-[0.6rem] font-sans text-[1.7rem] leading-[1.4] font-normal 2xl:text-[1.9rem]">
+                  {item.subtitle}
+                </p>
+              ) : item.sourceName ? (
+                <p className="text-t-medium mt-[0.6rem] font-sans text-[1.7rem] leading-[1.4] font-normal 2xl:text-[1.9rem]">
+                  {item.sourcePrefix ? `${item.sourcePrefix} ` : null}
+                  {item.sourceHref ? (
+                    <a
+                      href={item.sourceHref}
+                      className="text-link-bold text-t-bright font-bold"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {item.sourceName}
+                    </a>
+                  ) : (
+                    <span className="text-t-bright font-bold">
+                      {item.sourceName}
+                    </span>
+                  )}
+                  {item.sourceSuffix ? ` ${item.sourceSuffix}` : null}
+                </p>
+              ) : null}
+
+              {/* Description */}
+              {item.description && (
+                <p className="text-t-medium 3xl:text-[2.2rem] mt-[1.6rem] max-w-[78rem] text-[1.9rem] leading-[1.45] 2xl:text-[2.1rem]">
+                  {item.description}
+                </p>
+              )}
+
+              {/* Optional skill tags */}
+              {item.tags && item.tags.length > 0 && (
+                <div className="mt-[1.8rem] flex flex-wrap gap-[0.8rem]">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-pf-s border-stroke-elements text-t-medium inline-flex h-[3.6rem] items-center border bg-transparent px-[1.5rem] font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums] 2xl:text-[1.6rem]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Optional documentation / certificate thumbnails */}
+              {item.images && item.images.length > 0 && (() => {
+                const allImages = item.images;
+                const visibleImages = allImages.slice(0, 3);
+                const extraCount = allImages.length - visibleImages.length;
+
+                return (
+                  <div className="mt-[2rem] grid max-w-[78rem] grid-cols-2 gap-[1.4rem] sm:grid-cols-3">
+                    {visibleImages.map((img, imgIdx) => {
+                      const isOverflowTile = imgIdx === 2 && extraCount > 0;
+                      const isContain = img.fit === "contain";
+                      return (
+                        <button
+                          key={`${item.title}-${img.src}-${imgIdx}`}
+                          type="button"
+                          onClick={() =>
+                            onOpenImage?.(allImages, imgIdx, item.title)
+                          }
+                          className="group rounded-pf-m border-stroke-elements bg-base-tint fine-hover:xl:hover:border-stroke-controls relative aspect-[4/3] w-full cursor-pointer overflow-hidden border p-0 transition-colors duration-300"
+                          aria-label={
+                            isOverflowTile
+                              ? `View ${extraCount} more photos from ${item.title}`
+                              : `Preview ${img.alt}`
+                          }
+                        >
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            className={`ease-portfolio fine-hover:xl:group-hover:scale-[1.04] h-full w-full transition-transform duration-300 ${
+                              isContain
+                                ? "object-contain p-[0.6rem]"
+                                : "object-cover"
+                            }`}
+                          />
+
+                          {isOverflowTile ? (
+                            <div className="text-t-per-bright-light absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-[2px] transition-colors duration-300 group-hover:bg-black/50">
+                              <span className="font-sans text-[2.6rem] leading-none font-bold [font-variant-numeric:lining-nums]">
+                                +{extraCount}
+                              </span>
+                              <span className="mt-[0.4rem] font-sans text-[1.3rem] leading-none font-bold tracking-[0.04rem] uppercase opacity-90">
+                                More Photos
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="text-t-per-bright-light fine-hover:xl:group-hover:opacity-100 pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[0.6rem] bg-black/45 px-[1.2rem] text-center opacity-0 backdrop-blur-[2px] transition-opacity duration-300">
+                              <MagnifyingGlassPlus
+                                className="h-[2.4rem] w-[2.4rem]"
+                                weight="bold"
+                                aria-hidden="true"
+                              />
+                              <span className="line-clamp-1 font-sans text-[1.4rem] leading-none font-bold">
+                                {img.caption ?? "View"}
+                              </span>
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           </AnimateInUp>
         ))}
       </div>
     </div>
   );
+}
+
+function CategoryIcon({ id }: { id: ToolCategoryId }) {
+  switch (id) {
+    case "frontend":
+      return <Monitor weight="bold" aria-hidden="true" />;
+    case "backend":
+      return <Database weight="bold" aria-hidden="true" />;
+    case "mobile-tools":
+      return <Wrench weight="bold" aria-hidden="true" />;
+  }
 }
 
 function GradientStar() {
@@ -91,6 +234,63 @@ export function ResumeSection() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+  const [lightbox, setLightbox] = useState<TimelineLightboxState | null>(null);
+
+  const openTimelineLightbox = useCallback(
+    (images: TimelineImage[], index: number, title: string) => {
+      setLightbox({ images, index, title });
+    },
+    []
+  );
+
+  const closeLightbox = useCallback(() => {
+    setLightbox(null);
+  }, []);
+
+  const showPrevImage = useCallback(() => {
+    setLightbox((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.images.length) % prev.images.length,
+          }
+        : null
+    );
+  }, []);
+
+  const showNextImage = useCallback(() => {
+    setLightbox((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index + 1) % prev.images.length,
+          }
+        : null
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!lightbox) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft" && lightbox.images.length > 1) {
+        showPrevImage();
+      }
+      if (event.key === "ArrowRight" && lightbox.images.length > 1) {
+        showNextImage();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightbox, closeLightbox, showPrevImage, showNextImage]);
 
   const goPrev = () => {
     setDirection(-1);
@@ -143,38 +343,74 @@ export function ResumeSection() {
       </div>
 
       {/* Education */}
-      <TimelineBlock title="My education" items={EDUCATION_ITEMS} />
+      <TimelineBlock
+        title="My Education"
+        items={EDUCATION_ITEMS}
+        onOpenImage={openTimelineLightbox}
+      />
 
       {/* Experience */}
-      <TimelineBlock title="Work experience" items={EXPERIENCE_ITEMS} />
+      <TimelineBlock
+        title="Experience & Milestone"
+        items={EXPERIENCE_ITEMS}
+        onOpenImage={openTimelineLightbox}
+      />
 
-      {/* Tools Header */}
+      {/* Tech Stack & Tools Header */}
       <div className="3xl:pr-[10rem] 3xl:pl-[5rem] relative px-[1.5rem] md:px-[6rem] lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
-        <div className="3xl:mb-[1.8rem] mb-[2.1rem] 2xl:mb-[2rem]">
-          <AnimateInUp>
-            <h3>My favourite tools</h3>
-          </AnimateInUp>
-        </div>
+        <AnimateInUp>
+          <h3>Tech Stack &amp; Tools</h3>
+        </AnimateInUp>
+        <AnimateInUp delay={0.06}>
+          <p className="small text-t-medium mt-[1rem]">
+            Technologies, frameworks, and tools I use to build web and mobile
+            applications.
+          </p>
+        </AnimateInUp>
       </div>
 
-      {/* Tools List */}
-      <div className="3xl:mb-[15.6rem] 3xl:pr-[7.5rem] 3xl:pl-[2.5rem] relative mb-[11rem] px-0 md:mb-[13rem] md:px-[4.5rem] lg:px-[1.5rem] xl:pr-[4.5rem] xl:pl-[1.5rem] 2xl:mb-[14.6rem] 2xl:pr-[5.5rem] 2xl:pl-[2.5rem]">
-        <div className="flex flex-wrap justify-start px-[0.5rem] 2xl:px-[1.5rem]">
-          {TOOLS.map((tool, idx) => (
+      {/* Tech Stack & Tools Categories */}
+      <div className="3xl:mb-[15.6rem] 3xl:pr-[10rem] 3xl:pl-[5rem] relative mt-[3rem] mb-[11rem] px-[1.5rem] md:mb-[13rem] md:px-[6rem] lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:mt-[3.6rem] 2xl:mb-[14.6rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
+        <div className="3xl:grid-cols-3 grid grid-cols-1 gap-[2rem] md:grid-cols-2">
+          {TOOL_CATEGORIES.map((category, catIdx) => (
             <AnimateCard
-              key={tool.name}
-              index={idx}
-              columns={5}
+              key={category.id}
+              index={catIdx}
+              columns={3}
               y={50}
-              className="mt-[2rem] flex w-1/2 px-[1rem] md:w-1/3 xl:w-1/5"
+              className="flex"
             >
-              <div className="rounded-pf-xl border-stroke-elements bg-base relative w-full border p-[3rem] text-center">
-                <img
-                  className="3xl:h-[7rem] mx-auto h-[6rem] w-auto md:h-[9rem] xl:h-[6rem]"
-                  src={tool.icon}
-                  alt={`${tool.name} Icon`}
-                />
-                <h6 className="mt-[1.5rem] leading-none">{tool.name}</h6>
+              <div className="rounded-pf-xl border-stroke-elements bg-base-tint 3xl:p-[1.8rem] flex h-full w-full flex-col border p-[1.6rem]">
+                {/* Category Header */}
+                <div className="mb-[2rem] flex items-center gap-[1.2rem]">
+                  <span className="rounded-pf-s border-stroke-elements bg-base text-t-secondary inline-flex h-[4.4rem] w-[4.4rem] shrink-0 items-center justify-center border [&_svg]:h-[2.2rem] [&_svg]:w-[2.2rem]">
+                    <CategoryIcon id={category.id} />
+                  </span>
+                  <h5 className="3xl:text-[2.4rem] text-[2.2rem] leading-none">
+                    {category.title}
+                  </h5>
+                </div>
+
+                {/* Inner 3-column grid of square brand logo tiles */}
+                <div className="grid grid-cols-3 gap-[1rem]">
+                  {category.items.map((tool) => (
+                    <div
+                      key={tool.name}
+                      className="rounded-pf-m border-stroke-elements bg-base fine-hover:xl:hover:border-stroke-controls flex aspect-square flex-col items-center justify-center border px-[0.5rem] py-[0.8rem] text-center transition-colors duration-300"
+                    >
+                      <img
+                        className={`3xl:h-[5.2rem] mx-auto h-[4.4rem] w-auto object-contain ${
+                          tool.invertOnDark ? "dark:invert" : ""
+                        }`}
+                        src={tool.icon}
+                        alt={`${tool.name} Icon`}
+                      />
+                      <h6 className="3xl:text-[1.5rem] mt-[1rem] text-[1.35rem] leading-none">
+                        {tool.name}
+                      </h6>
+                    </div>
+                  ))}
+                </div>
               </div>
             </AnimateCard>
           ))}
@@ -301,6 +537,96 @@ export function ResumeSection() {
           </div>
         </div>
       </div>
+      {/* Timeline Image Lightbox Modal */}
+      <AnimatePresence>
+        {lightbox && lightbox.images[lightbox.index] && (
+          <motion.div
+            className="bg-per-base-tint fixed inset-0 z-[9998] flex flex-col items-center justify-center"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.images[lightbox.index].alt}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeLightbox();
+            }}
+          >
+            {/* Top Bar */}
+            <div className="absolute top-0 right-0 left-0 z-10 flex h-[7.4rem] items-center justify-between p-[1.5rem]">
+              <div className="text-t-per-bright-light h-[4.4rem] rounded-[2rem] bg-black/40 px-[1.4rem] font-sans text-[1.8rem] leading-[4.4rem] font-normal [font-variant-numeric:lining-nums]">
+                {lightbox.index + 1} / {lightbox.images.length}
+              </div>
+              <button
+                type="button"
+                className="bg-accent text-t-per-bright-dark inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                onClick={closeLightbox}
+                aria-label="Close preview"
+                title="Close (Esc)"
+              >
+                <X className="h-[2rem] w-[2rem]" weight="bold" />
+              </button>
+            </div>
+
+            {/* Arrows (when multiple images) */}
+            {lightbox.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="bg-accent text-t-per-bright-dark absolute top-1/2 left-[1.5rem] z-10 inline-flex h-[4.4rem] w-[4.4rem] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
+                  onClick={showPrevImage}
+                  aria-label="Previous image"
+                >
+                  <CaretLeft className="h-[2rem] w-[2rem]" weight="bold" />
+                </button>
+                <button
+                  type="button"
+                  className="bg-accent text-t-per-bright-dark absolute top-1/2 right-[1.5rem] z-10 inline-flex h-[4.4rem] w-[4.4rem] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-transform duration-200 ease-in-out hover:scale-[1.08]"
+                  onClick={showNextImage}
+                  aria-label="Next image"
+                >
+                  <CaretRight className="h-[2rem] w-[2rem]" weight="bold" />
+                </button>
+              </>
+            )}
+
+            {/* Image Stage */}
+            <div
+              className="relative flex h-full w-full items-center justify-center overflow-hidden px-[1.5rem] pt-[8rem] pb-[15rem] md:px-[7rem] md:pt-[8.5rem] md:pb-[13rem]"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) closeLightbox();
+              }}
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={`${lightbox.title}-${lightbox.images[lightbox.index].src}`}
+                  src={lightbox.images[lightbox.index].src}
+                  alt={lightbox.images[lightbox.index].alt}
+                  className="h-auto max-h-[calc(100vh-22rem)] w-auto max-w-[min(86vw,900px)] rounded-[1.6rem] object-contain"
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.3, ease: PORTFOLIO_EASE }}
+                />
+              </AnimatePresence>
+            </div>
+
+            {/* Caption */}
+            <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 flex justify-center p-[1.5rem]">
+              <div className="rounded-pf-xl pointer-events-auto w-full bg-black/55 px-[3rem] py-[2rem] backdrop-blur-[8px] xl:max-w-[60rem]">
+                <h5 className="text-t-per-bright-light font-sans text-[2.2rem] leading-[1.2] font-bold">
+                  {lightbox.title}
+                </h5>
+                <p className="text-t-per-medium-light mt-[0.6rem] font-sans text-[1.6rem] leading-[1.4] font-normal">
+                  {lightbox.images[lightbox.index].caption ??
+                    lightbox.images[lightbox.index].alt}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

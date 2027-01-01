@@ -3,11 +3,10 @@ import type {
   NavItem,
   PortfolioItem,
   ProfileInfo,
-  ServiceItem,
   SocialLink,
   TestimonialItem,
   TimelineItem,
-  ToolItem,
+  ToolCategory,
 } from "@/types/portfolio";
 
 export const PROFILE_INFO: ProfileInfo = {
@@ -58,44 +57,39 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: "isometric-house",
-    title: "Isometric House",
-    thumb: "/img/works/800_w01-thumb.webp",
-    fullImage: "/img/works/1400x1400_w01.webp",
-    tags: ["Illustrations", "3D Render"],
-    opposite: true,
-    description:
-      "Mauris porttitor lobortis ligula, quis molestie lorem scelerisque eu. Morbi aliquam enim odio.",
+    id: "frontend-development",
+    title: "Frontend development",
+    titleLines: ["Frontend", "development"],
+    tags: ["UI/UX Design", "Design to Code"],
+    description: "I work with HTML/CSS, Framer and WordPress.",
+    image: "/img/services/1200x900_s01.webp",
   },
   {
-    id: "dashboard-template",
-    title: "Dashboard Template",
-    thumb: "/img/works/800_w02-thumb.webp",
-    fullImage: "/img/works/800_w02-thumb.webp",
-    tags: ["UI Design", "Figma"],
-    opposite: false,
+    id: "digital-art-graphic-design",
+    title: "Digital art and graphic design",
+    titleLines: ["Digital art and graphic design"],
+    tags: ["Illustrations", "AI Experiments"],
     description:
-      "Mauris porttitor lobortis ligula, quis molestie lorem scelerisque eu. Morbi aliquam enim odio, a mollis ipsum tristique eu.",
+      "I use Adobe Photoshop, Fresco and Blender to create illustrations and 3D renders for my clients and stocks.",
+    image: "/img/services/1200x900_s02.webp",
   },
   {
-    id: "notification-icon",
-    title: "Notification Icon",
-    thumb: "/img/works/800_w03-thumb.webp",
-    fullImage: "/img/works/800_w03-thumb.webp",
-    tags: ["Illustrations", "3D Render"],
-    opposite: false,
+    id: "seo-digital-marketing",
+    title: "SEO/Digital marketing solutions",
+    titleLines: ["SEO/Digital marketing solutions"],
+    tags: ["Social Media", "Analytics"],
     description:
-      "Mauris porttitor lobortis ligula, quis molestie lorem scelerisque eu. Morbi aliquam enim odio, a mollis ipsum tristique eu.",
+      "Social media content plans, media monitoring, email and text messaging and search engine optimization.",
+    image: "/img/services/1200x900_s03.webp",
   },
   {
-    id: "smart-penguin",
-    title: "Smart Penguin",
-    thumb: "/img/works/800_w04-thumb.webp",
-    fullImage: "/img/works/800_w04-thumb.webp",
-    tags: ["Illustrations", "AI Experiment"],
-    opposite: true,
+    id: "brand-identity",
+    title: "Brand identity",
+    titleLines: ["Brand", "identity"],
+    tags: ["Logo Design", "Style Guides"],
     description:
-      "Mauris porttitor lobortis ligula, quis molestie lorem scelerisque eu. Morbi aliquam enim odio, a mollis ipsum tristique eu.",
+      "I help my clients to develop a personality and brand voice, design the brand look and logo.",
+    image: "/img/services/1200x900_s04.webp",
   },
 ];
 
@@ -105,76 +99,49 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   { number: "50+", label: "Projects done" },
 ];
 
-export const SERVICES: ServiceItem[] = [
-  {
-    titleLines: ["Frontend", "development"],
-    tags: ["UI/UX Design", "Design to Code"],
-    description: "I work with HTML/CSS, Framer and WordPress.",
-    image: "/img/services/1200x900_s01.webp",
-  },
-  {
-    titleLines: ["Digital art and graphic design"],
-    tags: ["Illustrations", "AI Experiments"],
-    description:
-      "I use Adobe Photoshop, Fresco and Blender to create illustrations and 3D renders for my clients and stocks.",
-    image: "/img/services/1200x900_s02.webp",
-  },
-  {
-    titleLines: ["SEO/Digital marketing solutions"],
-    tags: ["Social Media", "Analytics"],
-    description:
-      "Social media content plans, media monitoring, email and text messaging and search engine optimization.",
-    image: "/img/services/1200x900_s03.webp",
-  },
-  {
-    titleLines: ["Brand", "identity"],
-    tags: ["Logo Design", "Style Guides"],
-    description:
-      "I help my clients to develop a personality and brand voice, design the brand look and logo.",
-    image: "/img/services/1200x900_s04.webp",
-  },
-];
-
 export const EDUCATION_ITEMS: TimelineItem[] = [
   {
-    date: "2020 - 2021",
-    title: "Drawing Concentration",
-    sourcePrefix: "Course by",
-    sourceName: "New York Academy of Art",
-    sourceHref: "#0",
+    date: "2025 - Present",
+    title: "Universitas Negeri Malang",
+    subtitle: "Informatics Engineering",
+    badge: "Undergraduate",
     description:
-      "Intensive drawing courses that present the fundamental principles of drawing.",
+      "Pursuing an undergraduate degree in Informatics Engineering with a focus on software engineering, web, and mobile application development.",
   },
   {
-    date: "2021 - 2023",
-    title: "UI/UX Design Specialization",
-    sourcePrefix: "Course by",
-    sourceName: "California Institute of Arts",
-    sourceHref: "#0",
+    date: "2022 - 2025",
+    title: "SMKN 1 Bandung Tulungagung",
+    subtitle: "Computer and Network Engineering",
+    badge: "Vocational High School",
     description:
-      "Research, design, and prototype effective, visually-driven websites and apps.",
-  },
-  {
-    date: "2025",
-    title: "UI/UX Designer",
-    sourcePrefix: "Course by",
-    sourceName: "Coursera",
-    sourceHref: "#0",
-    description:
-      "This cource is about how to complete the design process from beginning to end.",
+      "Completed vocational studies in Computer and Network Engineering, building strong foundations in computer systems, networking, and IT infrastructure.",
   },
 ];
 
 export const EXPERIENCE_ITEMS: TimelineItem[] = [
   {
-    date: "2020 - 2021",
-    title: "Illustrator",
+    date: "2023 - now",
+    title: "UI/UX Designer",
     sourcePrefix: "in the",
-    sourceName: "Creative Mind",
+    sourceName: "Moon Light",
     sourceSuffix: "agency",
     sourceHref: "#0",
+    badge: "Current",
+    tags: ["Figma", "Mobile UI", "Web Design"],
     description:
-      "I created original images for a range of digital and printed products.",
+      "I am actively involved in creating user interfaces for mobile apps and websites.",
+    images: [
+      {
+        src: "/img/works/800_w02-thumb.webp",
+        alt: "Certificate Preview Placeholder",
+        caption: "Certificate",
+      },
+      {
+        src: "/img/services/1200x900_s01.webp",
+        alt: "Activity Documentation Placeholder",
+        caption: "Activity Documentation",
+      },
+    ],
   },
   {
     date: "2021 - 2023",
@@ -183,30 +150,73 @@ export const EXPERIENCE_ITEMS: TimelineItem[] = [
     sourceName: "Moon Light",
     sourceSuffix: "agency",
     sourceHref: "#0",
+    badge: "Full-time",
+    tags: ["Branding", "Photoshop", "Illustrator"],
     description:
       "My job was to create adverts, branding, signage and other media products.",
   },
   {
-    date: "2023 - now",
-    title: "UI/UX Designer",
+    date: "2020 - 2021",
+    title: "Illustrator",
     sourcePrefix: "in the",
-    sourceName: "Moon Light",
+    sourceName: "Creative Mind",
     sourceSuffix: "agency",
     sourceHref: "#0",
+    badge: "Part Time",
     description:
-      "I am actively involved in creating user interfaces for mobile apps and websites.",
+      "I created original images for a range of digital and printed products.",
   },
 ];
 
-export const TOOLS: ToolItem[] = [
-  { name: "Photoshop", icon: "/img/icons/icon-photoshop.svg" },
-  { name: "Figma", icon: "/img/icons/icon-figma.svg" },
-  { name: "Illustrator", icon: "/img/icons/icon-illustrator.svg" },
-  { name: "Sketch", icon: "/img/icons/icon-scketch.svg" },
-  { name: "Blender", icon: "/img/icons/icon-blender.svg" },
-  { name: "HTML5", icon: "/img/icons/icon-html.svg" },
-  { name: "CSS3", icon: "/img/icons/icon-css.svg" },
-  { name: "Notion", icon: "/img/icons/icon-notion.svg" },
+export const TOOL_CATEGORIES: ToolCategory[] = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    items: [
+      { name: "React", icon: "/img/icons/icon-react.svg" },
+      { name: "Next.js", icon: "/img/icons/icon-nextjs.svg", invertOnDark: true },
+      { name: "TypeScript", icon: "/img/icons/icon-typescript.svg" },
+      { name: "Tailwind", icon: "/img/icons/icon-tailwindcss.svg" },
+      {
+        name: "Motion",
+        icon: "/img/icons/icon-framermotion.svg",
+        invertOnDark: true,
+      },
+      { name: "JavaScript", icon: "/img/icons/icon-javascript.svg" },
+      { name: "HTML5", icon: "/img/icons/icon-html.svg" },
+      { name: "CSS3", icon: "/img/icons/icon-css.svg" },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    items: [
+      { name: "Node.js", icon: "/img/icons/icon-nodejs.svg" },
+      {
+        name: "Express",
+        icon: "/img/icons/icon-express.svg",
+        invertOnDark: true,
+      },
+      { name: "PostgreSQL", icon: "/img/icons/icon-postgresql.svg" },
+      { name: "MongoDB", icon: "/img/icons/icon-mongodb.svg" },
+      { name: "REST", icon: "/img/icons/icon-restapi.svg" },
+      { name: "Prisma", icon: "/img/icons/icon-prisma.svg", invertOnDark: true },
+      { name: "Supabase", icon: "/img/icons/icon-supabase.svg" },
+    ],
+  },
+  {
+    id: "mobile-tools",
+    title: "Mobile & Tools",
+    items: [
+      { name: "Flutter", icon: "/img/icons/icon-flutter.svg" },
+      { name: "Firebase", icon: "/img/icons/icon-firebase.svg" },
+      { name: "Git", icon: "/img/icons/icon-git.svg" },
+      { name: "Docker", icon: "/img/icons/icon-docker.svg" },
+      { name: "Linux", icon: "/img/icons/icon-linux.svg" },
+      { name: "Figma", icon: "/img/icons/icon-figma.svg" },
+      { name: "Postman", icon: "/img/icons/icon-postman.svg" },
+    ],
+  },
 ];
 
 export const TESTIMONIALS: TestimonialItem[] = [

@@ -1,7 +1,7 @@
 "use client";
 
 import { DownloadSimple } from "@phosphor-icons/react";
-import { ACHIEVEMENTS, PROFILE_INFO, SERVICES } from "@/data/portfolio";
+import { ACHIEVEMENTS, PROFILE_INFO } from "@/data/portfolio";
 import {
   AnimateCard,
   AnimateInUp,
@@ -50,7 +50,7 @@ export function AboutSection() {
       </div>
 
       {/* About Me Data */}
-      <div className="3xl:mb-[15.6rem] 3xl:pr-[7.5rem] 3xl:pl-[2.5rem] relative mb-[11rem] px-0 md:mb-[13rem] md:px-[4.5rem] lg:px-[1.5rem] xl:pr-[4.5rem] xl:pl-[1.5rem] 2xl:mb-[14.6rem] 2xl:pr-[5.5rem] 2xl:pl-[2.5rem]">
+      <div className="3xl:pr-[7.5rem] 3xl:pl-[2.5rem] relative px-0 md:px-[4.5rem] lg:px-[1.5rem] xl:pr-[4.5rem] xl:pl-[1.5rem] 2xl:pr-[5.5rem] 2xl:pl-[2.5rem]">
         <div className="flex w-full flex-wrap justify-between">
           {/* Description */}
           <div className="mt-[3rem] w-full flex-none px-[1.5rem] pt-[1rem] md:pt-[2rem] xl:w-2/3 2xl:mt-[5rem] 2xl:px-[2.5rem] 2xl:pt-[0.9rem]">
@@ -143,52 +143,6 @@ export function AboutSection() {
               </h6>
             </AnimateInUp>
           </div>
-        </div>
-      </div>
-
-      {/* Services Grid */}
-      <div className="3xl:pr-[7.5rem] 3xl:pl-[2.5rem] relative px-0 md:px-[4.5rem] lg:px-[1.5rem] xl:pr-[4.5rem] xl:pl-[1.5rem] 2xl:pr-[5.5rem] 2xl:pl-[2.5rem]">
-        <div className="flex w-full flex-wrap items-stretch">
-          {SERVICES.map((service, idx) => (
-            <AnimateCard
-              key={service.image}
-              index={idx}
-              columns={2}
-              y={100}
-              className="relative mt-[3rem] h-[52rem] w-full flex-none overflow-hidden px-[1.5rem] md:w-1/2 2xl:mt-[5rem] 2xl:h-[62rem] 2xl:px-[2.5rem]"
-            >
-              <div className="rounded-pf-xl border-stroke-elements bg-base flex h-full flex-col overflow-hidden border">
-                <div className="p-[3rem] 2xl:p-[5rem]">
-                  <h4>
-                    {service.titleLines.map((line, i) => (
-                      <span key={line}>
-                        {line}
-                        {i < service.titleLines.length - 1 && <br />}
-                      </span>
-                    ))}
-                  </h4>
-                  <div className="3xl:mt-[0.9rem] mt-[0.7rem] flex flex-wrap 2xl:mt-[0.8rem]">
-                    {service.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-pf-s border-stroke-elements text-t-medium my-[0.5rem] mr-[1rem] inline-flex h-[3.4rem] items-center border bg-transparent px-[1.4rem] font-sans text-[1.5rem] leading-none font-normal [font-variant-numeric:lining-nums]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="small mt-[2.3rem]">{service.description}</p>
-                </div>
-                <div className="relative flex min-h-0 flex-1">
-                  <img
-                    src={service.image}
-                    alt={service.titleLines.join(" ")}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
-            </AnimateCard>
-          ))}
         </div>
       </div>
     </section>
