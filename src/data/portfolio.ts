@@ -4,7 +4,6 @@ import type {
   PortfolioItem,
   ProfileInfo,
   SocialLink,
-  TestimonialItem,
   TimelineItem,
   ToolCategory,
 } from "@/types/portfolio";
@@ -19,9 +18,9 @@ export const PROFILE_INFO: ProfileInfo = {
   locationHref: "https://maps.google.com/?q=Malang,+Indonesia",
   phone: "+1 212-708-9400",
   phoneHref: "tel:+12127089400",
-  aboutEmail: "hello@yourdomain.com",
-  contactEmail: "hello@alexwalker.com",
-  mailtoHref: "mailto:example@example.com?subject=Message%20from%20your%20site",
+  aboutEmail: "alzahra.workhub@gmail.com",
+  contactEmail: "alzahra.workhub@gmail.com",
+  mailtoHref: "mailto:alzahra.workhub@gmail.com?subject=Portfolio%20Inquiry",
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -216,30 +215,5 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       { name: "Figma", icon: "/img/icons/icon-figma.svg" },
       { name: "Postman", icon: "/img/icons/icon-postman.svg" },
     ],
-  },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    name: "Alex Tomato",
-    positionPrefix: "Brand Manager in",
-    company: "Instant Design",
-    companyHref: "#0",
-    avatar: "/img/avatars/400x400_t01.webp",
-    rating: 5,
-    quote:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud. Dolore magna aliquam.",
-    projectHref: "#0",
-  },
-  {
-    name: "Jenny Pineapple",
-    positionPrefix: "SEO in",
-    company: "Creative People",
-    companyHref: "#0",
-    avatar: "/img/avatars/400x400_t02.webp",
-    rating: 5,
-    quote:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud. Dolore magna aliquam.",
-    projectHref: "#0",
   },
 ];

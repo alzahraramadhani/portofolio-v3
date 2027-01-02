@@ -80,7 +80,7 @@ function buildWeeks(contributions: GitHubContributionDay[]): {
     weeks.push(slice);
   }
 
-  const monthLabels: MonthLabel[] = [];
+  const rawLabels: MonthLabel[] = [];
   let prevMonth = -1;
 
   weeks.forEach((week, weekIndex) => {
@@ -88,13 +88,25 @@ function buildWeeks(contributions: GitHubContributionDay[]): {
     if (!firstValidDay) return;
     const month = new Date(`${firstValidDay.date}T00:00:00Z`).getUTCMonth();
     if (month !== prevMonth) {
-      const lastLabel = monthLabels[monthLabels.length - 1];
-      if (!lastLabel || weekIndex - lastLabel.weekIndex >= 3) {
-        monthLabels.push({ label: MONTH_NAMES[month], weekIndex });
-      }
+      rawLabels.push({ label: MONTH_NAMES[month], weekIndex });
       prevMonth = month;
     }
   });
+
+  const trimmedLabels =
+    rawLabels.length >= 2 &&
+    rawLabels[0].weekIndex === 0 &&
+    rawLabels[1].weekIndex <= 2
+      ? rawLabels.slice(1)
+      : rawLabels;
+
+  const monthLabels: MonthLabel[] = [];
+  for (const item of trimmedLabels) {
+    const lastLabel = monthLabels[monthLabels.length - 1];
+    if (!lastLabel || item.weekIndex - lastLabel.weekIndex >= 3) {
+      monthLabels.push(item);
+    }
+  }
 
   return { weeks, monthLabels };
 }
@@ -168,13 +180,13 @@ export function GithubActivity() {
     const containerRect = container.getBoundingClientRect();
     const cellRect = target.getBoundingClientRect();
     const rawX = cellRect.left - containerRect.left + cellRect.width / 2;
-    const clampedX = Math.max(92, Math.min(rawX, containerRect.width - 92));
+    const clampedX = Math.max(115, Math.min(rawX, containerRect.width - 115));
     const y = cellRect.top - containerRect.top - 8;
     setTooltip({ day, x: clampedX, y });
   };
 
   return (
-    <div className="3xl:mb-[15.6rem] 3xl:pr-[10rem] 3xl:pl-[5rem] relative mb-[11rem] px-[1.5rem] md:mb-[13rem] md:px-[6rem] lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:mb-[14.6rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
+    <div className="3xl:pr-[10rem] 3xl:pl-[5rem] relative px-[1.5rem] md:px-[6rem] lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
       {/* Header matching Tech Stack & Tools */}
       <div>
         <AnimateInUp>
@@ -226,7 +238,7 @@ export function GithubActivity() {
                   {/* Floating Tooltip */}
                   {tooltip && (
                     <div
-                      className="rounded-pf-s border-stroke-elements bg-base-opp text-t-opp-bright pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full border px-[1.2rem] py-[0.6rem] font-sans text-[1.25rem] leading-none font-bold whitespace-nowrap shadow-lg"
+                      className="rounded-pf-s border-stroke-elements bg-base-opp text-t-opp-bright pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full border px-[1.4rem] py-[0.75rem] font-sans text-[1.45rem] leading-none font-bold whitespace-nowrap shadow-lg"
                       style={{ left: tooltip.x, top: tooltip.y }}
                       role="tooltip"
                     >
@@ -242,8 +254,8 @@ export function GithubActivity() {
                   )}
 
                   {/* Month Labels */}
-                  <div className="mb-[0.8rem] flex items-center">
-                    <div className="w-[3.8rem] shrink-0" aria-hidden="true" />
+                  <div className="mb-[1rem] flex items-center">
+                    <div className="w-[4.6rem] shrink-0" aria-hidden="true" />
                     <div
                       className="grid flex-1 gap-[0.35rem]"
                       style={{
@@ -257,7 +269,7 @@ export function GithubActivity() {
                         return (
                           <div
                             key={weekIdx}
-                            className="text-t-muted relative h-[1.4rem] font-sans text-[1.15rem] leading-none font-medium"
+                            className="text-t-muted relative h-[1.8rem] font-sans text-[1.4rem] leading-none font-medium"
                           >
                             {month && (
                               <span className="absolute left-0 whitespace-nowrap">
@@ -273,7 +285,7 @@ export function GithubActivity() {
                   {/* Weekday Labels + Grid */}
                   <div className="flex items-stretch">
                     <div
-                      className="text-t-muted grid w-[3.8rem] shrink-0 grid-rows-7 gap-[0.35rem] pr-[0.8rem] font-sans text-[1.15rem] leading-none font-medium"
+                      className="text-t-muted grid w-[4.6rem] shrink-0 grid-rows-7 gap-[0.35rem] pr-[1rem] font-sans text-[1.4rem] leading-none font-medium"
                       aria-hidden="true"
                     >
                       <span />
@@ -328,9 +340,9 @@ export function GithubActivity() {
 
               {/* Sync Metadata + Legend */}
               <div className="mt-[1.8rem] flex flex-wrap items-center justify-between gap-[1.2rem]">
-                <p className="text-t-muted inline-flex items-center gap-[0.7rem] font-sans text-[1.35rem] leading-[1.4] font-normal">
+                <p className="text-t-muted inline-flex items-center gap-[0.8rem] font-sans text-[1.6rem] leading-[1.4] font-normal">
                   <Info
-                    className="h-[1.6rem] w-[1.6rem] shrink-0"
+                    className="h-[1.8rem] w-[1.8rem] shrink-0"
                     weight="bold"
                     aria-hidden="true"
                   />
@@ -344,14 +356,14 @@ export function GithubActivity() {
                 </p>
 
                 <div
-                  className="text-t-muted inline-flex items-center gap-[0.5rem] font-sans text-[1.25rem] leading-none font-medium"
+                  className="text-t-muted inline-flex items-center gap-[0.55rem] font-sans text-[1.5rem] leading-none font-medium"
                   aria-hidden="true"
                 >
                   <span className="mr-[0.3rem]">Less</span>
                   {([0, 1, 2, 3, 4] as const).map((level) => (
                     <span
                       key={level}
-                      className={`h-[1.2rem] w-[1.2rem] rounded-[0.3rem] ${LEVEL_CLASSES[level]}`}
+                      className={`h-[1.4rem] w-[1.4rem] rounded-[0.3rem] ${LEVEL_CLASSES[level]}`}
                     />
                   ))}
                   <span className="ml-[0.3rem]">More</span>
@@ -362,19 +374,19 @@ export function GithubActivity() {
               {data.pinnedRepos.length > 0 && (
                 <div className="border-stroke-elements mt-[3rem] border-t pt-[2.8rem]">
                   <div className="flex flex-wrap items-center justify-between gap-[1rem]">
-                    <span className="text-t-muted font-sans text-[1.3rem] leading-none font-bold tracking-[0.08rem] uppercase">
+                    <span className="text-t-muted font-sans text-[1.55rem] leading-none font-bold tracking-[0.08rem] uppercase">
                       Pinned Repositories
                     </span>
                     <a
                       href={`${GITHUB_PROFILE_URL}?tab=repositories`}
                       target="_blank"
                       rel="noreferrer"
-                      className="slide-right text-t-bright inline-flex items-center gap-[0.6rem] font-sans text-[1.35rem] leading-none font-bold tracking-[0.06rem] uppercase"
+                      className="slide-right text-t-bright inline-flex items-center gap-[0.7rem] font-sans text-[1.6rem] leading-none font-bold tracking-[0.06rem] uppercase"
                     >
                       <span>View all on GitHub</span>
                       <span className="btn-icon-slide">
                         <ArrowRight
-                          className="h-[1.5rem] w-[1.5rem]"
+                          className="h-[1.8rem] w-[1.8rem]"
                           weight="bold"
                           aria-hidden="true"
                         />
@@ -389,34 +401,34 @@ export function GithubActivity() {
                         href={repo.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-pf-m border-stroke-elements bg-base fine-hover:xl:hover:border-stroke-controls flex h-full flex-col justify-between border p-[2rem] no-underline transition-colors duration-300"
+                        className="rounded-pf-m border-stroke-elements bg-base fine-hover:xl:hover:border-stroke-controls flex h-full flex-col justify-between border p-[2.2rem] no-underline transition-colors duration-300"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-[1rem]">
-                            <div className="flex min-w-0 items-center gap-[0.8rem]">
+                            <div className="flex min-w-0 items-center gap-[0.9rem]">
                               <FolderSimple
-                                className="text-t-secondary h-[1.9rem] w-[1.9rem] shrink-0"
+                                className="text-t-secondary h-[2.2rem] w-[2.2rem] shrink-0"
                                 weight="bold"
                                 aria-hidden="true"
                               />
-                              <span className="text-t-bright truncate font-sans text-[1.7rem] leading-[1.2] font-bold">
+                              <span className="text-t-bright truncate font-sans text-[2.1rem] leading-[1.2] font-bold">
                                 {repo.name}
                               </span>
                             </div>
-                            <span className="rounded-pf-s border-stroke-elements bg-base-tint text-t-muted shrink-0 border px-[1rem] py-[0.35rem] font-sans text-[1.15rem] leading-none font-bold">
+                            <span className="rounded-pf-s border-stroke-elements bg-base-tint text-t-muted shrink-0 border px-[1.1rem] py-[0.45rem] font-sans text-[1.35rem] leading-none font-bold">
                               {repo.visibility}
                             </span>
                           </div>
 
-                          <p className="text-t-medium mt-[1.2rem] line-clamp-3 font-sans text-[1.45rem] leading-[1.5] font-normal">
+                          <p className="text-t-medium mt-[1.4rem] line-clamp-3 font-sans text-[1.75rem] leading-[1.5] font-normal">
                             {repo.description}
                           </p>
                         </div>
 
-                        <div className="text-t-muted mt-[1.8rem] flex items-center justify-between gap-[1rem] font-sans text-[1.35rem] leading-none font-medium">
-                          <span className="inline-flex min-w-0 items-center gap-[0.7rem]">
+                        <div className="text-t-muted mt-[2rem] flex items-center justify-between gap-[1rem] font-sans text-[1.6rem] leading-none font-medium">
+                          <span className="inline-flex min-w-0 items-center gap-[0.75rem]">
                             <span
-                              className="h-[1rem] w-[1rem] shrink-0 rounded-full"
+                              className="h-[1.1rem] w-[1.1rem] shrink-0 rounded-full"
                               style={{ backgroundColor: repo.languageColor }}
                               aria-hidden="true"
                             />
@@ -425,18 +437,18 @@ export function GithubActivity() {
                             </span>
                           </span>
 
-                          <div className="inline-flex shrink-0 items-center gap-[1.2rem] [font-variant-numeric:lining-nums]">
-                            <span className="inline-flex items-center gap-[0.4rem]">
+                          <div className="inline-flex shrink-0 items-center gap-[1.3rem] [font-variant-numeric:lining-nums]">
+                            <span className="inline-flex items-center gap-[0.45rem]">
                               <Star
-                                className="h-[1.5rem] w-[1.5rem]"
+                                className="h-[1.75rem] w-[1.75rem]"
                                 weight="bold"
                                 aria-hidden="true"
                               />
                               {repo.stars}
                             </span>
-                            <span className="inline-flex items-center gap-[0.4rem]">
+                            <span className="inline-flex items-center gap-[0.45rem]">
                               <GitFork
-                                className="h-[1.5rem] w-[1.5rem]"
+                                className="h-[1.75rem] w-[1.75rem]"
                                 weight="bold"
                                 aria-hidden="true"
                               />

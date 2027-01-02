@@ -71,17 +71,6 @@ export interface ToolCategory {
   items: ToolItem[];
 }
 
-export interface TestimonialItem {
-  name: string;
-  positionPrefix: string;
-  company: string;
-  companyHref: string;
-  avatar: string;
-  rating: number;
-  quote: string;
-  projectHref: string;
-}
-
 export interface ProfileInfo {
   firstName: string;
   lastName: string;

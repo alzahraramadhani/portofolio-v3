@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight,
   CaretLeft,
   CaretRight,
   Database,
@@ -15,7 +14,6 @@ import {
 import {
   EDUCATION_ITEMS,
   EXPERIENCE_ITEMS,
-  TESTIMONIALS,
   TOOL_CATEGORIES,
 } from "@/data/portfolio";
 import type {
@@ -214,27 +212,7 @@ function CategoryIcon({ id }: { id: ToolCategoryId }) {
   }
 }
 
-function GradientStar() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 256 256"
-      className="block h-[1.8rem] w-[1.8rem]"
-      aria-hidden="true"
-    >
-      <path
-        fill="url(#ratingStarGradient)"
-        d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"
-      />
-    </svg>
-  );
-}
-
 export function ResumeSection() {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
   const [lightbox, setLightbox] = useState<TimelineLightboxState | null>(null);
 
   const openTimelineLightbox = useCallback(
@@ -292,29 +270,6 @@ export function ResumeSection() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [lightbox, closeLightbox, showPrevImage, showNextImage]);
-
-  const goPrev = () => {
-    setDirection(-1);
-    setSlideIndex(
-      (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-    );
-  };
-
-  const goNext = () => {
-    setDirection(1);
-    setSlideIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-  };
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      setDirection(1);
-      setSlideIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  const current = TESTIMONIALS[slideIndex];
 
   return (
     <section
@@ -421,126 +376,6 @@ export function ResumeSection() {
       {/* GitHub Contribution Activity */}
       <GithubActivity />
 
-      {/* Testimonials Title */}
-      <div className="3xl:mb-[5.3rem] 3xl:pr-[10rem] 3xl:pl-[5rem] relative mb-[4rem] px-[1.5rem] md:mb-[5rem] md:px-[6rem] lg:px-[3rem] xl:mb-[4.7rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
-        <AnimateInUp>
-          <SectionSubtitle label="Testimonials" />
-        </AnimateInUp>
-        <AnimateInUp delay={0.08}>
-          <h2>Clients say about me</h2>
-        </AnimateInUp>
-      </div>
-
-      {/* Testimonials Slider */}
-      <div className="3xl:pr-[10rem] 3xl:pl-[5rem] relative px-[1.5rem] md:px-[6rem] lg:px-[3rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">
-        {/* Shared SVG linear gradient for testimonial rating stars */}
-        <svg
-          width="0"
-          height="0"
-          className="absolute h-0 w-0"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient
-              id="ratingStarGradient"
-              x1="0%"
-              y1="100%"
-              x2="100%"
-              y2="0%"
-            >
-              <stop offset="0%" stopColor="var(--t-accent)" />
-              <stop offset="80%" stopColor="var(--t-secondary)" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <div
-          className="3xl:pb-[8rem] relative overflow-hidden pb-[7rem]"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={current.name}
-              initial={{ opacity: 0, x: direction * 36 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -36 }}
-              transition={{ duration: 0.45, ease: PORTFOLIO_EASE }}
-            >
-              <div className="rounded-pf-xl border-stroke-elements bg-base border p-[3rem] 2xl:p-[5rem]">
-                <div className="flex">
-                  <div className="rounded-pf-m md:rounded-pf-l mr-[2rem] h-[6rem] w-[6rem] min-w-[6rem] overflow-hidden md:h-[10rem] md:w-[10rem] md:min-w-[10rem]">
-                    <img src={current.avatar} alt={current.name} />
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <p className="text-t-bright font-sans text-[2.4rem] leading-[1.05] font-bold md:text-[2.6rem] 2xl:text-[3rem]">
-                      {current.name}
-                    </p>
-                    <p className="text-t-medium font-sans text-[1.5rem] leading-[1.4] font-normal md:mt-[0.2rem]">
-                      {current.positionPrefix}{" "}
-                      <a
-                        href={current.companyHref}
-                        className="text-link-bold text-t-bright font-bold"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {current.company}
-                      </a>
-                    </p>
-                    <div
-                      className="mt-[1rem] mb-[0.6rem] flex gap-[0.8rem]"
-                      aria-label={`${current.rating} out of 5 stars`}
-                    >
-                      {Array.from({ length: current.rating }).map((_, i) => (
-                        <GradientStar key={i} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-[2rem] max-w-[105rem] 2xl:mt-[3.9rem]">
-                  <p>{current.quote}</p>
-                </div>
-
-                <div className="mt-[2rem] 2xl:mt-[3.4rem]">
-                  <a
-                    className="slide-right text-t-bright 3xl:text-[2rem] 3xl:[&_svg]:h-[2.2rem] 3xl:[&_svg]:w-[2.2rem] relative flex w-full cursor-pointer items-center justify-start gap-[0.6rem] border-0 bg-transparent p-0 font-sans text-[1.6rem] leading-none font-bold no-underline outline-none select-none sm:inline-flex sm:w-auto [&_svg]:h-[1.8rem] [&_svg]:w-[1.8rem]"
-                    href={current.projectHref}
-                  >
-                    <span>Project Page</span>
-                    <span className="btn-icon-slide">
-                      <ArrowRight weight="bold" aria-hidden="true" />
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="absolute bottom-0 left-0 flex gap-[1rem]">
-            <button
-              type="button"
-              className="slide-left rounded-pf-m border-stroke-controls text-t-bright 3xl:h-[6rem] 3xl:w-[6rem] relative inline-flex h-[5rem] w-[5rem] cursor-pointer items-center justify-center border bg-transparent p-0 no-underline outline-none select-none [&_svg]:h-[1.4rem] [&_svg]:w-[1.4rem]"
-              onClick={goPrev}
-              aria-label="Previous testimonial"
-            >
-              <span className="btn-icon-slide">
-                <CaretLeft weight="bold" aria-hidden="true" />
-              </span>
-            </button>
-            <button
-              type="button"
-              className="slide-right rounded-pf-m border-stroke-controls text-t-bright 3xl:h-[6rem] 3xl:w-[6rem] relative inline-flex h-[5rem] w-[5rem] cursor-pointer items-center justify-center border bg-transparent p-0 no-underline outline-none select-none [&_svg]:h-[1.4rem] [&_svg]:w-[1.4rem]"
-              onClick={goNext}
-              aria-label="Next testimonial"
-            >
-              <span className="btn-icon-slide">
-                <CaretRight weight="bold" aria-hidden="true" />
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
       {/* Timeline Image Lightbox Modal */}
       <AnimatePresence>
         {lightbox && lightbox.images[lightbox.index] && (
