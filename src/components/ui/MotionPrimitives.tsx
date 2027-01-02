@@ -124,11 +124,11 @@ export function RollContent({
         fullSize ? " w-full" : ""
       }`}
     >
-      <span className="roll-inner ease-portfolio fine-hover:xl:group-hover:-translate-y-[105%] inline-flex items-center justify-center gap-[0.6rem] transition-[transform,color] duration-300 will-change-transform">
+      <span className="roll-inner ease-portfolio fine-hover:xl:group-hover:-translate-y-[105%] inline-flex h-full items-center justify-center gap-[0.6rem] transition-[translate,transform,color] duration-300 will-change-[translate,transform]">
         {children}
       </span>
       <span
-        className="roll-inner--clone ease-portfolio fine-hover:xl:group-hover:translate-y-0 pointer-events-none absolute inset-0 inline-flex translate-y-[105%] items-center justify-center gap-[0.6rem] transition-[transform,color] duration-300 will-change-transform"
+        className="roll-inner--clone ease-portfolio fine-hover:xl:group-hover:translate-y-0 pointer-events-none absolute inset-0 inline-flex h-full translate-y-[105%] items-center justify-center gap-[0.6rem] transition-[translate,transform,color] duration-300 will-change-[translate,transform]"
         aria-hidden="true"
       >
         {children}

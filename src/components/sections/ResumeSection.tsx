@@ -336,32 +336,32 @@ export function ResumeSection() {
               y={50}
               className="flex"
             >
-              <div className="rounded-pf-xl border-stroke-elements bg-base-tint 3xl:p-[1.8rem] flex h-full w-full flex-col border p-[1.6rem]">
+              <div className="rounded-pf-xl border-stroke-elements bg-base-tint 3xl:p-[1.6rem] flex h-full w-full flex-col border p-[1.5rem]">
                 {/* Category Header */}
-                <div className="mb-[2rem] flex items-center gap-[1.2rem]">
-                  <span className="rounded-pf-s border-stroke-elements bg-base text-t-secondary inline-flex h-[4.4rem] w-[4.4rem] shrink-0 items-center justify-center border [&_svg]:h-[2.2rem] [&_svg]:w-[2.2rem]">
+                <div className="mb-[1.6rem] flex items-center gap-[1.2rem]">
+                  <span className="rounded-pf-s border-stroke-elements bg-base text-t-secondary inline-flex h-[4rem] w-[4rem] shrink-0 items-center justify-center border [&_svg]:h-[2rem] [&_svg]:w-[2rem]">
                     <CategoryIcon id={category.id} />
                   </span>
-                  <h5 className="3xl:text-[2.4rem] text-[2.2rem] leading-none">
+                  <h5 className="3xl:text-[2.2rem] text-[2rem] leading-none">
                     {category.title}
                   </h5>
                 </div>
 
-                {/* Inner 3-column grid of square brand logo tiles */}
-                <div className="grid grid-cols-3 gap-[1rem]">
+                {/* Inner 4-column grid of compact square brand logo tiles */}
+                <div className="grid grid-cols-4 gap-[0.8rem]">
                   {category.items.map((tool) => (
                     <div
                       key={tool.name}
-                      className="rounded-pf-m border-stroke-elements bg-base fine-hover:xl:hover:border-stroke-controls flex aspect-square flex-col items-center justify-center border px-[0.5rem] py-[0.8rem] text-center transition-colors duration-300"
+                      className="rounded-pf-s border-stroke-elements bg-base fine-hover:xl:hover:border-stroke-controls flex aspect-square flex-col items-center justify-center border px-[0.35rem] py-[0.6rem] text-center transition-colors duration-300"
                     >
                       <img
-                        className={`3xl:h-[5.2rem] mx-auto h-[4.4rem] w-auto object-contain ${
+                        className={`3xl:h-[3.6rem] mx-auto h-[3.2rem] w-auto object-contain ${
                           tool.invertOnDark ? "dark:invert" : ""
                         }`}
                         src={tool.icon}
                         alt={`${tool.name} Icon`}
                       />
-                      <h6 className="3xl:text-[1.5rem] mt-[1rem] text-[1.35rem] leading-none">
+                      <h6 className="3xl:text-[1.15rem] mt-[0.6rem] max-w-full truncate text-[1.05rem] leading-none">
                         {tool.name}
                       </h6>
                     </div>
@@ -399,7 +399,7 @@ export function ResumeSection() {
               </div>
               <button
                 type="button"
-                className="bg-accent text-t-per-bright-dark inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                className="bg-accent text-t-per-bright-dark inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[scale,transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                 onClick={closeLightbox}
                 aria-label="Close preview"
                 title="Close (Esc)"

@@ -220,7 +220,7 @@ export function ContactSection() {
               y={50}
               className="mt-[2rem] flex w-1/2 px-[1rem] xl:w-1/4"
             >
-              <div className="rounded-pf-xl border-stroke-elements bg-base ease-portfolio fine-hover:hover:border-stroke-controls [&_svg]:text-t-placeholder fine-hover:hover:[&_svg]:text-t-bright relative flex w-full items-center justify-center border p-[3rem] text-center transition-[transform,border-color,background-color] duration-300 will-change-transform fine-hover:hover:scale-[1.05] [&_svg]:h-[6rem] [&_svg]:w-[6rem] [&_svg]:transition-colors [&_svg]:duration-300">
+              <div className="rounded-pf-xl border-stroke-elements bg-base-tint ease-portfolio fine-hover:hover:border-stroke-controls [&_svg]:text-t-placeholder fine-hover:hover:[&_svg]:text-t-bright relative flex w-full items-center justify-center border p-[3rem] text-center transition-[scale,transform,border-color,background-color] duration-300 will-change-transform fine-hover:hover:scale-[1.05] [&_svg]:h-[6rem] [&_svg]:w-[6rem] [&_svg]:transition-colors [&_svg]:duration-300">
                 <SocialIcon id={social.id} />
                 <a
                   className="absolute inset-0 block"

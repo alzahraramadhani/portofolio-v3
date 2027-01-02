@@ -36,7 +36,7 @@ export function AboutSection() {
               y={50}
               className="mt-[3rem] flex w-full flex-col px-[1.5rem] md:w-1/3 2xl:mt-[5rem] 2xl:px-[2.5rem]"
             >
-              <div className="rounded-pf-xl border-stroke-elements bg-base h-full border p-[3rem] text-center">
+              <div className="rounded-pf-xl border-stroke-elements bg-base-tint h-full border p-[3rem] text-center">
                 <p className="3xl:text-[8rem] bg-[linear-gradient(15deg,var(--t-accent)_0%,var(--t-secondary)_80%)] bg-clip-text font-sans text-[6rem] leading-none font-bold tracking-[-0.2rem] text-transparent [font-variant-numeric:lining-nums] xl:text-[7rem]">
                   {item.number}
                 </p>

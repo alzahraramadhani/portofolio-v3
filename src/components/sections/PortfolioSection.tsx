@@ -118,7 +118,7 @@ export function PortfolioSection() {
               >
                 <button
                   type="button"
-                  className="group rounded-pf-xl border-stroke-elements bg-base ease-portfolio fine-hover:xl:hover:border-stroke-controls flex h-full w-full cursor-pointer flex-col overflow-hidden border p-0 text-left transition-[border-color,transform] duration-300"
+                  className="group rounded-pf-xl border-stroke-elements bg-base-tint ease-portfolio fine-hover:xl:hover:border-stroke-controls flex h-full w-full cursor-pointer flex-col overflow-hidden border p-0 text-left transition-[border-color,transform] duration-300"
                   onClick={() => {
                     setIsZoomed(false);
                     setActiveIndex(idx);
@@ -185,7 +185,7 @@ export function PortfolioSection() {
               <div className="flex items-center gap-[1rem]">
                 <button
                   type="button"
-                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[scale,transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={toggleFullscreen}
                   aria-label="Toggle fullscreen"
                   title="Toggle fullscreen"
@@ -198,7 +198,7 @@ export function PortfolioSection() {
                 </button>
                 <button
                   type="button"
-                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                  className="border-per-stroke-controls text-t-per-bright-light inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border bg-black/40 transition-[scale,transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={() => setIsZoomed((z) => !z)}
                   aria-label={isZoomed ? "Zoom out" : "Zoom in"}
                   title="Zoom in/out"
@@ -211,7 +211,7 @@ export function PortfolioSection() {
                 </button>
                 <button
                   type="button"
-                  className="bg-accent text-t-per-bright-dark inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
+                  className="bg-accent text-t-per-bright-dark inline-flex h-[4.4rem] w-[4.4rem] cursor-pointer items-center justify-center rounded-[2rem] border-0 transition-[scale,transform,opacity] duration-200 ease-in-out hover:scale-[1.06]"
                   onClick={closeModal}
                   aria-label="Close preview"
                   title="Close (Esc)"
