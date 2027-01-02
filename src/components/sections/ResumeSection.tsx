@@ -29,6 +29,7 @@ import {
   AnimateInUp,
   SectionSubtitle,
 } from "@/components/ui/MotionPrimitives";
+import { GithubActivity } from "./GithubActivity";
 
 interface TimelineLightboxState {
   images: TimelineImage[];
@@ -416,6 +417,9 @@ export function ResumeSection() {
           ))}
         </div>
       </div>
+
+      {/* GitHub Contribution Activity */}
+      <GithubActivity />
 
       {/* Testimonials Title */}
       <div className="3xl:mb-[5.3rem] 3xl:pr-[10rem] 3xl:pl-[5rem] relative mb-[4rem] px-[1.5rem] md:mb-[5rem] md:px-[6rem] lg:px-[3rem] xl:mb-[4.7rem] xl:pr-[6rem] xl:pl-[3rem] 2xl:pr-[8rem] 2xl:pl-[5rem]">

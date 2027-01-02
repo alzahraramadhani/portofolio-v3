@@ -96,3 +96,29 @@ export interface ProfileInfo {
   contactEmail: string;
   mailtoHref: string;
 }
+
+export interface GitHubContributionDay {
+  date: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+}
+
+export interface GitHubPinnedRepo {
+  name: string;
+  description: string;
+  url: string;
+  language: string | null;
+  languageColor: string;
+  stars: number;
+  forks: number;
+  visibility: "Public" | "Private";
+}
+
+export interface GitHubActivityData {
+  username: string;
+  totalContributions: number;
+  contributions: GitHubContributionDay[];
+  pinnedRepos: GitHubPinnedRepo[];
+  syncedAt: string;
+  source: "graphql" | "public";
+}
